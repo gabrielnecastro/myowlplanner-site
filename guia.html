@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guide: how to install and use My Owl Planner</title>
+  <meta name="description" content="Step-by-step installation for Windows (including the SmartScreen warning) and a complete explanation of every My Owl Planner feature: tasks, pauses, the progress bar, notifications, dashboard and settings." />
+  <link rel="canonical" href="https://myowlplanner.com/guia.html" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="img/favicon-64.png" type="image/png" />
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+  <meta name="theme-color" content="#f7f1e3" />
+  <script>
+    document.documentElement.classList.add('js');
+    (function () { // tema: ?theme=… > escolha salva > claro (padrão)
+      var t = new URLSearchParams(location.search).get('theme');
+      try { t = t || localStorage.getItem('theme'); } catch (e) { /* ok */ }
+      document.documentElement.dataset.theme = t === 'dark' ? 'dark' : 'light';
+    })();
+  </script>
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://myowlplanner.com/guia.html" />
+  <meta property="og:title" content="My Owl Planner guide: installation and every feature, explained" />
+  <meta property="og:description" content="How to install on Windows and how each part of the app works." />
+  <meta property="og:image" content="https://myowlplanner.com/img/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+
+    :root {
+      --bg: #13233a;
+      --bg-2: #172b44;
+      --card: #1d3350;
+      --card-2: #213855;
+      --line: #2d4566;
+      --text: #f0f1e3;
+      --text-2: #d6dbd0;
+      --muted: #9fb0c4;
+      --accent: #a8c7a4;
+      --accent-2: #9cc59a;
+      --on-accent: #172b44;
+      --warn: #e8c07d;
+      --danger: #e08a6d;
+      --lilac: #b5a3dc;
+      --blue: #8fb3e0;
+      --radius: 16px;
+      --max: 1120px;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+    h2 { font-size: clamp(28px, 3.6vw, 40px); }
+    .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 10px; }
+    .lead { color: var(--text-2); font-size: clamp(17px, 1.6vw, 20px); max-width: 620px; }
+    .muted { color: var(--muted); }
+    section { padding: 96px 0; }
+    .section-head { max-width: 680px; margin-bottom: 48px; }
+    .section-head p { color: var(--muted); margin: 14px 0 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    /* ---------- botões ---------- */
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 12px;
+      font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform .15s ease, background-color .15s ease, border-color .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: #b9d5b5; }
+    .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.02); }
+    .btn-ghost:hover { border-color: var(--muted); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-note { display: block; margin-top: 12px; font-size: 14px; color: var(--muted); }
+
+    /* ---------- topo ---------- */
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(19, 35, 58, .82);
+      backdrop-filter: saturate(1.2) blur(10px); -webkit-backdrop-filter: saturate(1.2) blur(10px);
+      border-bottom: 1px solid rgba(45, 69, 102, .6);
+    }
+    .nav { display: flex; align-items: center; gap: 28px; height: 66px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 17px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links { display: flex; gap: 22px; margin-left: auto; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 15px; }
+    .nav-links a:hover { color: var(--text); }
+    .lang { display: flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; }
+    .lang button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; padding: 5px 9px; cursor: pointer; }
+    .lang button[aria-pressed="true"] { background: var(--card-2); color: var(--text); }
+    .nav .btn { padding: 8px 14px; font-size: 14px; }
+    @media (max-width: 860px) { .nav-links { display: none; } .lang { margin-left: auto; } }
+    @media (max-width: 480px) { .nav .btn { display: none; } }
+
+    /* ---------- hero ---------- */
+    .hero { padding: 72px 0 88px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+    .hero h1 { font-size: clamp(38px, 5.4vw, 62px); margin-bottom: 20px; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    @media (max-width: 920px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    /* mini "área de trabalho" com a barra animada */
+    .desk {
+      position: relative; aspect-ratio: 16 / 11; border-radius: 18px; overflow: hidden;
+      background:
+        radial-gradient(120% 90% at 85% 10%, rgba(143,179,224,.22), transparent 60%),
+        radial-gradient(90% 80% at 10% 100%, rgba(168,199,164,.18), transparent 60%),
+        linear-gradient(160deg, #24405f, #182c45 60%, #13233a);
+      border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.35);
+    }
+    .desk .win {
+      position: absolute; right: 5%; top: 9%; width: 52%; height: 64%; border-radius: 10px;
+      background: rgba(240,241,227,.06); border: 1px solid rgba(240,241,227,.08);
+    }
+    .desk .win::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 22px; border-bottom: 1px solid rgba(240,241,227,.07); }
+    .desk .win i { position: absolute; left: 8%; height: 7px; border-radius: 4px; background: rgba(240,241,227,.1); }
+    .desk .panel {
+      position: absolute; left: 4%; top: 6%; bottom: 13%; width: 33%; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,.4); border: 1px solid var(--line); background: var(--bg-2);
+    }
+    .desk .panel img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    .desk .taskbar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 9%; background: rgba(10, 20, 34, .82);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .desk .taskbar span { width: 18px; height: 18px; border-radius: 5px; background: rgba(240,241,227,.12); }
+    .desk .taskbar .owl { position: relative; background: none; width: 22px; height: 22px; }
+    .desk .taskbar .owl img { width: 22px; height: 22px; border-radius: 5px; }
+    .desk .taskbar .owl b { position: absolute; left: 1px; right: 1px; bottom: -5px; height: 3px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
+    .desk .taskbar .owl b::after { content: ""; position: absolute; inset: 0; width: var(--p, 0%); background: var(--fill, var(--accent)); }
+    .bar { position: absolute; left: 0; right: 0; bottom: 9%; height: 6px; background: rgba(255,255,255,.07); }
+    .bar b { display: block; height: 100%; width: var(--p, 0%); background: var(--fill, var(--accent)); box-shadow: 0 0 12px var(--fill, var(--accent)); }
+    .bar.over b { animation: blink 1s steps(2, start) infinite; }
+    @keyframes blink { 50% { opacity: .35; } }
+    .toast {
+      position: absolute; right: 4%; bottom: 13%; width: min(250px, 46%); padding: 10px 12px 12px; border-radius: 10px;
+      background: #223a59; border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(0,0,0,.35); font-size: 12.5px; line-height: 1.35;
+      transform: translateY(16px); opacity: 0; transition: transform .35s ease, opacity .35s ease;
+    }
+    .toast.in { transform: none; opacity: 1; }
+    .toast strong { display: block; font-size: 13.5px; margin-bottom: 2px; color: #f0f1e3; }
+    .toast small { color: #9fb0c4; }
+    .toast::before { content: ""; float: left; width: 24px; height: 24px; margin: 1px 9px 0 0; border-radius: 6px; background: url("img/favicon-64.png") center / cover; }
+    .desk-caption { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
+
+    /* ---------- faixa de destaques ---------- */
+    .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 0 0 8px; }
+    .idea-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+    .idea-list { display: grid; gap: 14px; }
+    .idea-list .point strong { font-size: 18px; }
+    .idea-list .point strong span { color: var(--text); font-size: inherit; }
+    @media (max-width: 900px) { .idea-grid { grid-template-columns: 1fr; gap: 28px; } }
+    .point { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; background: rgba(29, 51, 80, .5); }
+    .point strong { display: block; font-size: 17px; margin-bottom: 4px; }
+    .point span { color: var(--muted); font-size: 15px; }
+    @media (max-width: 760px) { .points { grid-template-columns: 1fr; } }
+
+    /* ---------- funcionalidades ---------- */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .feature .ic { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; font-size: 21px; margin-bottom: 16px; background: rgba(168,199,164,.14); }
+    .feature:nth-child(3n+2) .ic { background: rgba(143,179,224,.16); }
+    .feature:nth-child(3n) .ic { background: rgba(181,163,220,.16); }
+    .feature h3 { font-size: 19px; margin-bottom: 8px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
+    @media (max-width: 920px) { .features { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+
+    /* ---------- como funciona ---------- */
+    .alt { background: var(--bg-2); border-top: 1px solid rgba(45,69,102,.5); border-bottom: 1px solid rgba(45,69,102,.5); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: step; }
+    .step { position: relative; padding-top: 58px; }
+    .step::before {
+      counter-increment: step; content: counter(step); position: absolute; top: 0; left: 0; width: 40px; height: 40px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; background: var(--accent); color: var(--on-accent);
+    }
+    .step h3 { font-size: 20px; margin-bottom: 8px; }
+    .step p { margin: 0; color: var(--muted); }
+    .step code { font: 600 14px/1 Consolas, "Cascadia Mono", monospace; background: var(--card-2); border: 1px solid var(--line); padding: 3px 6px; border-radius: 6px; color: var(--text); }
+    @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+
+    /* ---------- dashboard ---------- */
+    .shot img { width: 100%; height: auto; }
+    .shot { max-height: 780px; position: relative; }
+    .shot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(transparent, var(--bg)); pointer-events: none; }
+    .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0,0,0,.35); background: var(--bg-2); }
+    .tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 20px; background: var(--bg-2); }
+    .tabs button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 15px; font-weight: 600; padding: 7px 16px; border-radius: 9px; cursor: pointer; }
+    .tabs button[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+    .metrics div { border-left: 2px solid var(--line); padding-left: 14px; }
+    .metrics strong { display: block; font-size: 16px; }
+    .metrics span { color: var(--muted); font-size: 14.5px; }
+    @media (max-width: 820px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ---------- privacidade ---------- */
+    .privacy { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .checks li { display: flex; gap: 14px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .checks li::before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: rgba(168,199,164,.18); color: var(--accent); font-weight: 700; font-size: 14px; }
+    .checks strong { display: block; }
+    .checks span { color: var(--muted); font-size: 15px; }
+    @media (max-width: 860px) { .privacy { grid-template-columns: 1fr; } }
+
+    /* ---------- FAQ ---------- */
+    .faq { max-width: 800px; }
+    .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+    .faq summary { cursor: pointer; list-style: none; padding: 18px 36px 18px 0; font-weight: 600; font-size: 18px; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 24px; color: var(--muted); font-weight: 400; transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 0 0 20px; color: var(--text-2); }
+
+    /* ---------- chamada final e rodapé ---------- */
+    .final { text-align: center; }
+    .final .card {
+      border-radius: 24px; padding: 64px 24px; border: 1px solid var(--line);
+      background: radial-gradient(80% 120% at 50% 0%, rgba(168,199,164,.16), transparent 70%), var(--bg-2);
+    }
+    .final img { width: 72px; height: 72px; margin: 0 auto 18px; border-radius: 16px; }
+    .final p { margin: 14px auto 0; max-width: 520px; color: var(--muted); }
+    .final .btn { margin-top: 30px; }
+    footer { border-top: 1px solid rgba(45,69,102,.6); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; }
+    footer nav { display: flex; gap: 20px; margin-left: auto; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+
+    /* ================== animações ================== */
+    /* entra ao rolar a página (só com JS ligado; sem JS tudo aparece normal) */
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.75,.2,1); transition-delay: var(--d, 0ms); }
+    .js .reveal-left { transform: translateX(-28px); }
+    .js .reveal-zoom { transform: scale(.96) translateY(18px); }
+    .js .reveal.in { opacity: 1; transform: none; }
+
+    /* topo ganha sombra quando a página desce */
+    header { transition: box-shadow .3s ease, background-color .3s ease; }
+    header.scrolled { box-shadow: 0 8px 30px rgba(0,0,0,.25); background: rgba(19, 35, 58, .94); }
+
+    /* a mini área de trabalho flutua e inclina com o mouse */
+    .desk-wrap { perspective: 1200px; }
+    .desk { transition: transform .5s cubic-bezier(.2,.75,.2,1); transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+    .desk-float { animation: float 7s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-8px); } }
+
+    /* "really" / "de verdade" com um brilho que passa */
+    .hero h1 em { color: var(--accent); animation: glint 5s ease-in-out 1.2s infinite; }
+    @keyframes glint { 0%, 34%, 100% { color: var(--accent); } 14% { color: var(--glint, #e6f1df); } }
+
+    /* botão principal com um leve pulso */
+    .btn-primary.pulse { animation: pulse 2.8s ease-out 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(168,199,164,.45); } 70%, 100% { box-shadow: 0 0 0 14px rgba(168,199,164,0); } }
+
+    /* cartões levantam no hover e o ícone dá um pulinho */
+    .feature, .point { transition: transform .25s ease, border-color .25s ease, opacity .7s ease; }
+    .feature:hover, .point:hover, .js .feature.reveal.in:hover, .js .point.reveal.in:hover { transform: translateY(-4px); border-color: #3f5d84; transition-delay: 0ms; }
+    .feature:hover .ic { animation: hop .5s ease; }
+    @keyframes hop { 40% { transform: translateY(-6px) rotate(-6deg); } 70% { transform: translateY(1px); } }
+
+    /* passos: a linha entre os números se desenha e os números "estouram" */
+    .steps { position: relative; }
+    .steps::before {
+      content: ""; position: absolute; top: 19px; left: 20px; right: 33%; height: 2px;
+      background: linear-gradient(90deg, var(--accent), rgba(168,199,164,.2));
+      transform-origin: left; transform: scaleX(0); transition: transform 1.4s cubic-bezier(.2,.75,.2,1) .2s;
+    }
+    .steps.in::before { transform: scaleX(1); }
+    .js .step::before { transform: scale(0); transition: transform .5s cubic-bezier(.3,1.6,.5,1); transition-delay: var(--d, 0ms); }
+    .js .step.in::before { transform: scale(1); }
+    @media (max-width: 820px) { .steps::before { display: none; } }
+
+    /* dashboard: troca de aba com fade */
+    #dashShot { transition: opacity .25s ease; }
+    #dashShot.fading { opacity: 0; }
+
+    /* FAQ abre deslizando */
+    .faq details[open] p { animation: faqIn .35s ease; }
+    @keyframes faqIn { from { opacity: 0; transform: translateY(-6px); } }
+
+    /* coruja do final balança de leve */
+    .final img { animation: bob 4s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-6px) rotate(-3deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .desk-float, .btn-primary.pulse, .final img, .hero h1 em { animation: none; }
+      .steps::before { transform: none; transition: none; }
+      .js .step::before { transform: none; }
+    }
+
+
+    /* ================== tema claro (padrão) ================== */
+    html[data-theme="light"] {
+      --bg: #f7f1e3;          /* creme */
+      --bg-2: #efe6d1;        /* faixas alternadas */
+      --card: #fffbf2;
+      --card-2: #f2e9d6;
+      --line: #e3d7bd;
+      --text: #1d3150;        /* azul-marinho da coruja */
+      --text-2: #34496b;
+      --muted: #66788f;
+      --accent: #4f7f55;      /* verde-sálvia escuro, para texto */
+      --glint: #8fbf8b;
+      --sage: #a8c7a4;        /* verde da coruja, para botões */
+      --owl-orange: #d9825f;  /* olhos e pés da coruja */
+      --on-accent: #17294a;
+      color-scheme: light;
+    }
+    html[data-theme="light"] header { background: rgba(247, 241, 227, .86); border-bottom-color: var(--line); }
+    html[data-theme="light"] header.scrolled { background: rgba(247, 241, 227, .97); box-shadow: 0 8px 24px rgba(29, 49, 80, .08); }
+    html[data-theme="light"] .btn-primary { background: var(--sage); color: var(--on-accent); }
+    html[data-theme="light"] .btn-primary:hover { background: #97bb93; }
+    html[data-theme="light"] .btn-ghost { background: rgba(255, 255, 255, .5); border-color: #d6c8aa; color: var(--text); }
+    html[data-theme="light"] .btn-ghost:hover { border-color: var(--text-2); }
+    html[data-theme="light"] .btn-primary.pulse { animation-name: pulseLight; }
+    @keyframes pulseLight { 0% { box-shadow: 0 0 0 0 rgba(79,127,85,.35); } 70%, 100% { box-shadow: 0 0 0 14px rgba(79,127,85,0); } }
+    html[data-theme="light"] .eyebrow { color: var(--owl-orange); }
+    html[data-theme="light"] .point { background: rgba(255, 251, 242, .8); }
+    html[data-theme="light"] .feature:hover, html[data-theme="light"] .point:hover, html[data-theme="light"].js .feature.reveal.in:hover, html[data-theme="light"].js .point.reveal.in:hover { border-color: #cdb991; box-shadow: 0 12px 30px rgba(29, 49, 80, .08); }
+    html[data-theme="light"] .feature .ic { background: rgba(168, 199, 164, .3); }
+    html[data-theme="light"] .feature:nth-child(3n+2) .ic { background: rgba(217, 130, 95, .16); }
+    html[data-theme="light"] .feature:nth-child(3n) .ic { background: rgba(29, 49, 80, .08); }
+    html[data-theme="light"] .alt { border-color: var(--line); }
+    html[data-theme="light"] .step::before { background: var(--text); color: var(--bg); }
+    html[data-theme="light"] .steps::before { background: linear-gradient(90deg, var(--text), rgba(29, 49, 80, .12)); }
+    html[data-theme="light"] .tabs button[aria-selected="true"] { background: var(--text); color: var(--bg); }
+    html[data-theme="light"] .lang button[aria-pressed="true"] { background: var(--text); color: var(--bg); }
+    html[data-theme="light"] .checks li::before { background: rgba(168, 199, 164, .35); color: var(--accent); }
+    html[data-theme="light"] .metrics div { border-left-color: var(--sage); }
+    html[data-theme="light"] .desk { border-color: #2d4566; box-shadow: 0 30px 70px rgba(29, 49, 80, .28); }
+    html[data-theme="light"] .shot { border-color: var(--line); box-shadow: 0 30px 70px rgba(29, 49, 80, .14); }
+    html[data-theme="light"] .final .card { background: radial-gradient(80% 120% at 50% 0%, rgba(168, 199, 164, .35), transparent 70%), var(--card); }
+    html[data-theme="light"] footer { border-top-color: var(--line); }
+    html[data-theme="light"] .faq summary::after { color: var(--owl-orange); }
+    html[data-theme="light"] :focus-visible { outline-color: var(--owl-orange); }
+
+    /* botão de tema (sol / lua) */
+    .theme-btn {
+      width: 34px; height: 30px; display: grid; place-items: center; border-radius: 9px; cursor: pointer;
+      background: none; border: 1px solid var(--line); color: var(--muted); padding: 0;
+    }
+    .theme-btn:hover { color: var(--text); border-color: var(--muted); }
+    .theme-btn svg { width: 17px; height: 17px; }
+    .theme-btn .sun { display: none; }
+    html[data-theme="dark"] .theme-btn .sun { display: block; }
+    html[data-theme="dark"] .theme-btn .moon { display: none; }
+    @media (max-width: 860px) { .lang { margin-left: auto; } }
+
+    /* troca de tema suave */
+    body, header, .point, .feature, .checks li, .final .card, .alt, .btn { transition: background-color .3s ease, color .3s ease, border-color .3s ease; }
+
+
+    /* ---------- feedback e criador ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .contact-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
+    .contact-card h3 { font-size: 24px; margin-bottom: 8px; }
+    .contact-card > p:not(.eyebrow) { color: var(--muted); margin: 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .contact-links .btn { padding: 9px 15px; font-size: 15px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .pills a {
+      text-decoration: none; font-size: 14.5px; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--line); color: var(--text-2); transition: border-color .2s, color .2s;
+    }
+    .pills a:hover { border-color: var(--accent); color: var(--text); }
+    .maker-head { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .maker-head .avatar { width: 64px; height: 64px; border-radius: 50%; flex: none; object-fit: cover; border: 2px solid var(--line); }
+    .maker-head h3 { margin: 0; }
+    .maker-head small { color: var(--muted); font-size: 14.5px; }
+    @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+    footer .social { display: flex; gap: 14px; }
+    footer .social a { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); }
+    footer .social svg { width: 16px; height: 16px; }
+
+    [data-lang-show] { display: none; }
+    html[lang="en"] [data-lang-show="en"], html[lang="pt-BR"] [data-lang-show="pt"] { display: revert; }
+  
+
+    /* ================== guia ================== */
+    .nav-links a[aria-current="page"] { color: var(--text); font-weight: 600; }
+    .g-hero { padding: 56px 0 28px; }
+    .g-hero h1 { font-size: clamp(34px, 4.6vw, 52px); margin-bottom: 16px; }
+    .g-hero h1 em { font-style: normal; color: var(--accent); }
+    .quick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
+    .quick a {
+      display: block; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+      transition: transform .2s ease, border-color .2s ease;
+    }
+    .quick a:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .quick b { display: block; font-size: 16px; margin-bottom: 2px; }
+    .quick span { color: var(--muted); font-size: 14px; }
+    .quick i { font-style: normal; font-size: 22px; display: block; margin-bottom: 6px; }
+    @media (max-width: 860px) { .quick { grid-template-columns: 1fr 1fr; } }
+
+    .g-grid { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; padding-top: 24px; padding-bottom: 80px; }
+    .toc { position: sticky; top: 86px; align-self: start; max-height: calc(100vh - 100px); overflow: auto; padding-right: 6px; }
+    .toc p { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+    .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+    .toc a {
+      display: block; text-decoration: none; color: var(--muted); font-size: 14.5px; padding: 5px 0 5px 14px; margin-left: -2px;
+      border-left: 2px solid transparent; transition: color .2s, border-color .2s;
+    }
+    .toc a:hover { color: var(--text); }
+    .toc a.active { color: var(--text); border-left-color: var(--accent); font-weight: 600; }
+    .toc .sub a { padding-left: 26px; font-size: 13.5px; }
+    @media (max-width: 920px) {
+      .g-grid { grid-template-columns: 1fr; gap: 8px; }
+      .toc { position: static; max-height: none; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+      .toc ol { columns: 2; border-left: 0; }
+      .toc a { padding-left: 0; border-left: 0; }
+      .toc .sub { display: none; }
+    }
+
+    .doc { min-width: 0; }
+    .g-sec { padding: 8px 0 44px; scroll-margin-top: 84px; }
+    .g-sec + .g-sec { border-top: 1px solid var(--line); padding-top: 44px; }
+    .doc h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 12px; display: flex; gap: 12px; align-items: center; }
+    .doc h2 .n { font-size: 15px; font-weight: 700; color: var(--on-accent); background: var(--accent); border-radius: 999px; width: 30px; height: 30px; display: inline-grid; place-items: center; flex: none; }
+    .doc h3 { font-size: 21px; margin: 32px 0 10px; scroll-margin-top: 84px; }
+    .doc h4 { font-size: 17px; margin: 22px 0 6px; }
+    .doc p, .doc li, .doc td { color: var(--text-2); }
+    .doc p { margin: 0 0 14px; }
+    .doc ul, .doc ol { margin: 0 0 16px; padding-left: 22px; }
+    .doc li { margin: 6px 0; }
+    .doc li::marker { color: var(--accent); }
+    .doc strong { color: var(--text); }
+    .doc code { font-family: "Cascadia Code", Consolas, monospace; font-size: .9em; background: var(--card-2); padding: 2px 6px; border-radius: 6px; word-break: break-word; }
+    .ui { font-weight: 600; color: var(--text); background: var(--card-2); border: 1px solid var(--line); padding: 1px 7px; border-radius: 6px; white-space: nowrap; font-size: .94em; }
+    .intro { font-size: 18px; color: var(--text-2); max-width: 720px; }
+
+    .tip { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+    .tip.warn { border-left-color: var(--warn); }
+    .tip > :last-child { margin-bottom: 0; }
+    .tip b.t { display: block; color: var(--text); margin-bottom: 4px; }
+
+    .tbl { width: 100%; border-collapse: collapse; margin: 10px 0 20px; font-size: 15.5px; }
+    .tbl th, .tbl td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .tbl th { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+    .tbl td:first-child { white-space: nowrap; color: var(--text); font-weight: 600; }
+    .tbl-wrap { overflow-x: auto; }
+
+    .with-fig { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px; align-items: start; margin: 6px 0 10px; }
+    .with-fig.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    @media (max-width: 1060px) { .with-fig, .with-fig.wide { grid-template-columns: 1fr; } }
+    figure.fig { margin: 0; }
+    figure.fig img { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 44px rgba(0, 0, 0, .22); margin: 0 auto; max-width: 100%; }
+    figure.fig.sm img { max-width: 300px; }
+    figure.fig figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 10px; }
+    figure.fig.big { margin: 18px 0 8px; }
+    html[data-theme="light"] figure.fig img { box-shadow: 0 18px 44px rgba(29, 49, 80, .12); }
+
+    .numbered { counter-reset: s; list-style: none; padding-left: 0 !important; }
+    .numbered > li { counter-increment: s; position: relative; padding-left: 42px; margin: 12px 0; }
+    .numbered > li::before {
+      content: counter(s); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--text); color: var(--bg); font-weight: 700; font-size: 14px; display: grid; place-items: center;
+    }
+    html[data-theme="dark"] .numbered > li::before { background: var(--accent); color: var(--on-accent); }
+    html[data-theme="light"] .doc h2 .n { background: var(--text); color: var(--bg); }
+
+    /* esquema simplificado das telas de aviso do Windows */
+    .mock { border-radius: 12px; overflow: hidden; max-width: 420px; margin: 16px 0 8px; box-shadow: 0 14px 36px rgba(0,0,0,.25); font-family: "Segoe UI", system-ui, sans-serif; }
+    .mock .ss { background: #1f5ba8; color: #fff; padding: 22px 24px 18px; }
+    .mock .ss h5 { margin: 0 0 12px; font-size: 22px; font-weight: 400; }
+    .mock .ss p { color: #e7eefb; font-size: 13.5px; margin: 0 0 10px; }
+    .mock .ss .lnk { color: #fff; text-decoration: underline; font-size: 13.5px; outline: 2px dashed #ffd36b; outline-offset: 3px; border-radius: 2px; }
+    .mock .ss .app { font-size: 13px; color: #e7eefb; margin-top: 12px; }
+    .mock .mbtns { background: #1a4f93; padding: 12px 24px; display: flex; justify-content: flex-end; gap: 8px; }
+    .mock .mbtns span { border: 1px solid #a9c2ea; color: #fff; padding: 5px 14px; font-size: 13px; }
+    .mock .mbtns span.hl { outline: 2px dashed #ffd36b; outline-offset: 2px; }
+    .mock-cap { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
+
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0 18px; }
+    .kpis div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .kpis b { display: block; color: var(--text); margin-bottom: 2px; }
+    .kpis span { color: var(--muted); font-size: 14.5px; }
+    @media (max-width: 640px) { .kpis { grid-template-columns: 1fr; } }
+
+    .colors { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 16px; }
+    .colors span { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; color: var(--text-2); }
+    .colors i { width: 34px; height: 8px; border-radius: 4px; display: inline-block; }
+
+    .top-link { display: inline-block; margin-top: 4px; font-size: 14px; color: var(--muted); text-decoration: none; }
+    .top-link:hover { color: var(--text); }
+    .g-end { text-align: center; padding: 36px 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 12px; }
+    .g-end h2 { justify-content: center; }
+    .g-end .ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./"><img src="img/icon-256.png" alt="" width="32" height="32" /> My Owl Planner</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="./#features" data-t="nav.features">Features</a>
+        <a href="./#dashboard" data-t="nav.dashboard">Dashboard</a>
+        <a href="guia.html" aria-current="page" data-t="nav.guide">Guide</a>
+        <a href="./#faq" data-t="nav.faq">FAQ</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+      <button type="button" class="theme-btn" id="themeBtn" aria-label="Dark mode" title="Dark mode">
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 14.3A8.5 8.5 0 0 1 9.7 3.3a.75.75 0 0 0-1-.9A10 10 0 1 0 21.6 15.3a.75.75 0 0 0-.9-1Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>
+      </button>
+      <a class="btn btn-primary js-download" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest" data-t="nav.download">Download</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="g-hero">
+      <div class="wrap">
+        <p class="eyebrow reveal" data-t="g.eyebrow">Guide</p>
+        <h1 class="reveal" style="--d:80ms" data-t-html="g.title">Install it and get the <em>most</em> out of every feature</h1>
+        <p class="lead reveal" style="--d:160ms" data-t="g.lead">Everything in one place: how to install on Windows step by step (including the blue warning screen), and what each button, setting and chart does.</p>
+        <div class="quick reveal" style="--d:240ms">
+          <a href="#install"><i>⬇️</i><b data-t="q.install">Install</b><span data-t="q.install.d">Download, warnings and first launch</span></a>
+          <a href="#tasks"><i>✅</i><b data-t="q.tasks">Tasks</b><span data-t="q.tasks.d">Create, play, pause and finish</span></a>
+          <a href="#dashboard"><i>📊</i><b data-t="q.dash">Dashboard</b><span data-t="q.dash.d">What each number means</span></a>
+          <a href="#settings"><i>⚙️</i><b data-t="q.settings">Settings</b><span data-t="q.settings.d">Every option, explained</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap g-grid">
+      <aside class="toc" aria-label="Contents">
+        <p data-t="toc.title">Contents</p>
+        <ol>
+          <li><a href="#install" data-t="toc.install">Installation</a></li>
+          <li class="sub"><a href="#smartscreen">SmartScreen</a></li>
+          <li class="sub"><a href="#first-steps" data-t="toc.first">First steps</a></li>
+          <li class="sub"><a href="#updates" data-t="toc.updates">Updates</a></li>
+          <li class="sub"><a href="#uninstall" data-t="toc.uninstall">Uninstall</a></li>
+          <li><a href="#overview" data-t="toc.overview">How the app is laid out</a></li>
+          <li><a href="#tasks" data-t="toc.tasks">Creating tasks</a></li>
+          <li><a href="#list" data-t="toc.list">The task list</a></li>
+          <li><a href="#play" data-t="toc.play">Play and pause</a></li>
+          <li><a href="#finish" data-t="toc.finish">Finishing a task</a></li>
+          <li><a href="#edit" data-t="toc.edit">Edit, delete, categories</a></li>
+          <li><a href="#bar" data-t="toc.bar">The progress bar</a></li>
+          <li><a href="#taskbar" data-t="toc.taskbar">Taskbar and tray</a></li>
+          <li><a href="#notifications" data-t="toc.notif">Notifications</a></li>
+          <li><a href="#dashboard" data-t="toc.dash">Dashboard</a></li>
+          <li><a href="#settings" data-t="toc.settings">Settings</a></li>
+          <li><a href="#data" data-t="toc.data">Your data and backups</a></li>
+          <li><a href="#demo" data-t="toc.demo">Demo mode</a></li>
+          <li><a href="#help" data-t="toc.help">Help and contact</a></li>
+        </ol>
+      </aside>
+
+      <article class="doc">
+<section class="g-sec" id="install">
+<div data-lang-show="en">
+<h2><span class="n">1</span> Installation</h2>
+<p class="intro">It takes about a minute. Along the way Windows may show one or two warnings. They are normal for a new, independent app, and each one is explained below so you know exactly what to click.</p>
+
+<h3>Step 1 · Download</h3>
+<p>Open the <a class="js-download" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest">latest version</a> (the <span class="ui">Download</span> button at the top of this page does the same) and save one of these two files:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><th>File</th><th>Use it if</th></tr>
+  <tr><td><code>My-Owl-Planner-Lite-Setup-…-x64.exe</code></td><td><strong>Recommended.</strong> Installs the app with Start menu and desktop shortcuts, and it can be uninstalled like any other program.</td></tr>
+  <tr><td><code>My-Owl-Planner-Lite-…-portable.exe</code></td><td>You want to run it without installing, for example to try it out or carry it on a USB drive. <a class="js-portable" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest">Download the portable version</a>.</td></tr>
+</table></div>
+<div class="tip warn">
+  <b class="t">If the browser warns you about the download</b>
+  <p>Edge may say the file <em>"isn't commonly downloaded"</em>. It only means few people have downloaded it so far. In the downloads list, click <span class="ui">⋯</span> → <span class="ui">Keep</span>, then <span class="ui">Show more</span> → <span class="ui">Keep anyway</span>. Chrome may ask you to confirm with <span class="ui">Keep</span> as well.</p>
+</div>
+
+<h3 data-id="smartscreen">Step 2 · Open the file: the "Windows protected your PC" screen</h3>
+<p>When you open the installer, Windows may show a blue <strong>Microsoft Defender SmartScreen</strong> window that says <em>"Windows protected your PC"</em>, with only a <span class="ui">Don't run</span> button in sight.</p>
+<div class="with-fig wide">
+  <div>
+    <p><strong>Why it shows up.</strong> Windows shows this warning for apps that don't carry a paid code-signing certificate and that it hasn't seen many times yet. That is common for independent and open-source apps. It does <strong>not</strong> mean a virus was found.</p>
+    <p><strong>How to continue:</strong></p>
+    <ol class="numbered">
+      <li>Click the <span class="ui">More info</span> link under the text.</li>
+      <li>Check that the app name is <code>My-Owl-Planner-Lite-Setup-…exe</code>.</li>
+      <li>Click <span class="ui">Run anyway</span>, which appears at the bottom.</li>
+    </ol>
+    <p>You only need to do this the first time.</p>
+  </div>
+  <div>
+    <div class="mock" aria-hidden="true">
+      <div class="ss"><h5>Windows protected your PC</h5><p>Microsoft Defender SmartScreen prevented an unrecognized app from starting…</p><span class="lnk">More info</span><p class="app">App: My-Owl-Planner-Lite-Setup-…exe</p></div>
+      <div class="mbtns"><span class="hl">Run anyway</span><span>Don't run</span></div>
+    </div>
+    <p class="mock-cap">Simplified sketch of the screen. The dashed outlines mark where to click: first <em>More info</em>, then <em>Run anyway</em>.</p>
+  </div>
+</div>
+<div class="tip">
+  <b class="t">Want to be extra sure?</b>
+  <p>Before opening it, right-click the downloaded file and choose <span class="ui">Scan with Microsoft Defender</span> (on Windows 11 it's under <span class="ui">Show more options</span>). The full source code is also public on <a href="https://github.com/gabrielnecastro/my-owl-planner-lite">GitHub</a>.</p>
+</div>
+
+<h3>Step 3 · Install</h3>
+<ol class="numbered">
+  <li>Choose where to install (the suggested folder is fine). <strong>No administrator password is needed</strong>: the app is installed only for your Windows user.</li>
+  <li>Click <span class="ui">Install</span> and then <span class="ui">Finish</span>. My Owl Planner Lite opens right away.</li>
+</ol>
+
+<h3 data-id="first-steps">Step 4 · First steps</h3>
+<ul>
+  <li>The <strong>owl shows up on the taskbar</strong>. Click it to open or collapse the panel.</li>
+  <li>The full menu (Dashboard, Settings, Quit) lives in the <strong>owl icon next to the clock</strong>. If you can't see it, click the little <span class="ui">^</span> arrow beside the clock; you can drag the owl out of there so it is always visible.</li>
+  <li>Type your first task, press <span class="ui">+</span> and then play. That's it.</li>
+  <li>Want to see the app full of data first? Use <span class="ui">tray → 🧪 Open demo mode</span> (see <a href="#demo">Demo mode</a>).</li>
+</ul>
+
+<h3>Portable version</h3>
+<p>Just open the <code>.exe</code>; nothing gets installed. The same SmartScreen screen from step 2 may appear. Data is stored in the same place as the installed version, and the portable version can update itself too.</p>
+
+<h3 data-id="updates">Updates</h3>
+<p>Go to <span class="ui">Settings → About → Check for updates</span>. If there is a newer version, the app <strong>asks before doing anything</strong>:</p>
+<ul>
+  <li><strong>Installed:</strong> it downloads the update, installs it silently and reopens.</li>
+  <li><strong>Portable:</strong> it downloads the new <code>.exe</code> and swaps it for the current one.</li>
+</ul>
+<p>By default it also checks when the app opens and lets you know through the owl (you can turn this off). Your tasks are never touched by an update.</p>
+
+<h3 data-id="uninstall">Uninstall</h3>
+<p>Open <span class="ui">Settings → Apps → Installed apps</span> in Windows, find <strong>My Owl Planner Lite</strong> and choose <span class="ui">Uninstall</span>. Your tasks are <strong>not</strong> deleted: they stay in <code>%APPDATA%\my-owl-planner-lite</code>, so if you reinstall, you pick up where you left off. To erase everything, delete that folder as well.</p>
+
+<h3>Requirements</h3>
+<p>Windows 10 or 11, 64-bit. Laptops with ARM processors (such as Snapdragon) run it through Windows' built-in x64 emulation. Windows 7, 8 and 8.1 are not supported.</p>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">1</span> Instalação</h2>
+<p class="intro">Leva mais ou menos um minuto. No caminho, o Windows pode mostrar um ou dois avisos. Eles são normais para um app novo e independente, e cada um está explicado abaixo, para você saber exatamente onde clicar.</p>
+
+<h3>Passo 1 · Baixar</h3>
+<p>Abra a <a class="js-download" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest">versão mais recente</a> (o botão <span class="ui">Baixar</span> no topo desta página faz o mesmo) e salve um destes dois arquivos:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><th>Arquivo</th><th>Use se</th></tr>
+  <tr><td><code>My-Owl-Planner-Lite-Setup-…-x64.exe</code></td><td><strong>Recomendado.</strong> Instala o app com atalhos no menu Iniciar e na área de trabalho, e dá para desinstalar como qualquer programa.</td></tr>
+  <tr><td><code>My-Owl-Planner-Lite-…-portable.exe</code></td><td>Você quer rodar sem instalar, por exemplo para testar ou levar num pendrive. <a class="js-portable" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest">Baixar a versão portátil</a>.</td></tr>
+</table></div>
+<div class="tip warn">
+  <b class="t">Se o navegador avisar sobre o download</b>
+  <p>O Edge pode dizer que o arquivo <em>"não é baixado com frequência"</em>. Isso só quer dizer que pouca gente baixou até agora. Na lista de downloads, clique em <span class="ui">⋯</span> → <span class="ui">Manter</span> e depois em <span class="ui">Mostrar mais</span> → <span class="ui">Manter mesmo assim</span>. O Chrome também pode pedir para confirmar com <span class="ui">Manter</span>.</p>
+</div>
+
+<h3 data-id="smartscreen">Passo 2 · Abrir o arquivo: a tela "O Windows protegeu o computador"</h3>
+<p>Ao abrir o instalador, o Windows pode mostrar uma janela azul do <strong>Microsoft Defender SmartScreen</strong> dizendo <em>"O Windows protegeu o computador"</em>, só com o botão <span class="ui">Não executar</span> à vista.</p>
+<div class="with-fig wide">
+  <div>
+    <p><strong>Por que aparece.</strong> O Windows mostra esse aviso para apps que não têm um certificado de assinatura digital pago e que ele ainda viu poucas vezes. Isso é comum em apps independentes e de código aberto. <strong>Não</strong> quer dizer que foi encontrado algum vírus.</p>
+    <p><strong>Para continuar:</strong></p>
+    <ol class="numbered">
+      <li>Clique no link <span class="ui">Mais informações</span>, logo abaixo do texto.</li>
+      <li>Confira se o nome do app é <code>My-Owl-Planner-Lite-Setup-…exe</code>.</li>
+      <li>Clique em <span class="ui">Executar assim mesmo</span>, que aparece embaixo.</li>
+    </ol>
+    <p>Isso só é preciso na primeira vez.</p>
+  </div>
+  <div>
+    <div class="mock" aria-hidden="true">
+      <div class="ss"><h5>O Windows protegeu o computador</h5><p>O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido…</p><span class="lnk">Mais informações</span><p class="app">Aplicativo: My-Owl-Planner-Lite-Setup-…exe</p></div>
+      <div class="mbtns"><span class="hl">Executar assim mesmo</span><span>Não executar</span></div>
+    </div>
+    <p class="mock-cap">Esquema simplificado da tela. Os contornos tracejados mostram onde clicar: primeiro em <em>Mais informações</em>, depois em <em>Executar assim mesmo</em>.</p>
+  </div>
+</div>
+<div class="tip">
+  <b class="t">Quer ter mais certeza?</b>
+  <p>Antes de abrir, clique com o botão direito no arquivo baixado e escolha <span class="ui">Verificar com o Microsoft Defender</span> (no Windows 11, fica em <span class="ui">Mostrar mais opções</span>). O código completo também está aberto no <a href="https://github.com/gabrielnecastro/my-owl-planner-lite">GitHub</a>.</p>
+</div>
+
+<h3>Passo 3 · Instalar</h3>
+<ol class="numbered">
+  <li>Escolha onde instalar (a pasta sugerida serve). <strong>Não precisa de senha de administrador</strong>: o app é instalado só para o seu usuário do Windows.</li>
+  <li>Clique em <span class="ui">Instalar</span> e depois em <span class="ui">Concluir</span>. O My Owl Planner Lite já abre em seguida.</li>
+</ol>
+
+<h3 data-id="first-steps">Passo 4 · Primeiros passos</h3>
+<ul>
+  <li>A <strong>coruja aparece na barra de tarefas</strong>. Clique nela para abrir ou recolher o painel.</li>
+  <li>O menu completo (Dashboard, Configurações, Sair) fica no <strong>ícone da coruja perto do relógio</strong>. Se não estiver aparecendo, clique na setinha <span class="ui">^</span> ao lado do relógio; dá para arrastar a coruja de lá para ela ficar sempre visível.</li>
+  <li>Escreva sua primeira tarefa, clique em <span class="ui">+</span> e dê o play. Pronto.</li>
+  <li>Quer ver o app cheio de dados antes? Use <span class="ui">bandeja → 🧪 Abrir modo demonstração</span> (veja <a href="#demo">Modo demonstração</a>).</li>
+</ul>
+
+<h3>Versão portátil</h3>
+<p>É só abrir o <code>.exe</code>, sem instalar nada. A mesma tela do SmartScreen do passo 2 pode aparecer. Os dados ficam no mesmo lugar da versão instalada, e a versão portátil também se atualiza sozinha.</p>
+
+<h3 data-id="updates">Atualizações</h3>
+<p>Vá em <span class="ui">Configurações → Sobre → Verificar atualizações</span>. Se houver uma versão nova, o app <strong>pergunta antes de fazer qualquer coisa</strong>:</p>
+<ul>
+  <li><strong>Instalado:</strong> baixa a atualização, instala em silêncio e abre de novo.</li>
+  <li><strong>Portátil:</strong> baixa o novo <code>.exe</code> e troca pelo atual.</li>
+</ul>
+<p>Por padrão, ele também procura ao abrir e avisa pela coruja (dá para desligar). Suas tarefas nunca são afetadas por uma atualização.</p>
+
+<h3 data-id="uninstall">Desinstalar</h3>
+<p>No Windows, abra <span class="ui">Configurações → Aplicativos → Aplicativos instalados</span>, procure <strong>My Owl Planner Lite</strong> e escolha <span class="ui">Desinstalar</span>. Suas tarefas <strong>não</strong> são apagadas: elas ficam em <code>%APPDATA%\my-owl-planner-lite</code>, então, se você reinstalar, continua de onde parou. Para apagar tudo, exclua essa pasta também.</p>
+
+<h3>Requisitos</h3>
+<p>Windows 10 ou 11, 64 bits. Notebooks com processador ARM (como os Snapdragon) rodam pela emulação x64 do próprio Windows. Windows 7, 8 e 8.1 não são suportados.</p>
+
+</div>
+</section>
+<section class="g-sec" id="overview">
+<div data-lang-show="en">
+<h2><span class="n">2</span> How the app is laid out</h2>
+<div class="with-fig">
+  <div>
+    <p class="intro">My Owl Planner has three parts that work together. You'll spend most of your time in the first two.</p>
+    <ul>
+      <li><strong>The panel (widget):</strong> your task list. It sits on the edge of the screen, stays above other windows and can be pinned open or collapsed.</li>
+      <li><strong>The progress bar:</strong> when the panel is collapsed, a thin line on the edge of the screen shows how much of the current task's estimate has gone by. See <a href="#bar">The progress bar</a>.</li>
+      <li><strong>The dashboard:</strong> a separate window with your statistics, by day or by period. See <a href="#dashboard">Dashboard</a>.</li>
+    </ul>
+    <p>On top of that, the <strong>taskbar button</strong> also fills up with progress, and the <strong>owl next to the clock</strong> holds the full menu.</p>
+    <h4>Panel header buttons</h4>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><td>4</td><td>How many tasks are open.</td></tr>
+      <tr><td>🔔</td><td>Reminder while a task runs. Each click cycles the interval: 5, 10, 15, 20, 30, 60 min or off.</td></tr>
+      <tr><td>📊</td><td>Opens the dashboard.</td></tr>
+      <tr><td>🏷</td><td>Manages categories.</td></tr>
+      <tr><td>⚙</td><td>Opens the settings.</td></tr>
+      <tr><td>📌 / ⏬</td><td>Pin the panel open, or collapse it to the bar. Collapsed, it closes by itself when the mouse leaves.</td></tr>
+    </table></div>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="widget" src="img/widget-en-light.webp" alt="The My Owl Planner panel with a running task" loading="lazy" /><figcaption>The panel with a task running</figcaption></figure>
+</div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">2</span> Como o app é dividido</h2>
+<div class="with-fig">
+  <div>
+    <p class="intro">O My Owl Planner tem três partes que trabalham juntas. Você vai passar a maior parte do tempo nas duas primeiras.</p>
+    <ul>
+      <li><strong>O painel (widget):</strong> a sua lista de tarefas. Fica na borda da tela, acima das outras janelas, e pode ficar fixo aberto ou recolhido.</li>
+      <li><strong>A barra de progresso:</strong> com o painel recolhido, uma linha fina na borda da tela mostra quanto do tempo estimado da tarefa atual já passou. Veja <a href="#bar">A barra de progresso</a>.</li>
+      <li><strong>O dashboard:</strong> uma janela separada com as suas estatísticas, por dia ou por período. Veja <a href="#dashboard">Dashboard</a>.</li>
+    </ul>
+    <p>Além disso, o <strong>botão na barra de tarefas</strong> também enche com o progresso, e a <strong>coruja perto do relógio</strong> guarda o menu completo.</p>
+    <h4>Botões do topo do painel</h4>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><td>4</td><td>Quantas tarefas estão em aberto.</td></tr>
+      <tr><td>🔔</td><td>Lembrete enquanto uma tarefa roda. Cada clique muda o intervalo: 5, 10, 15, 20, 30, 60 min ou desligado.</td></tr>
+      <tr><td>📊</td><td>Abre o dashboard.</td></tr>
+      <tr><td>🏷</td><td>Gerencia as categorias.</td></tr>
+      <tr><td>⚙</td><td>Abre as configurações.</td></tr>
+      <tr><td>📌 / ⏬</td><td>Fixa o painel aberto ou recolhe em barra. Recolhido, ele fecha sozinho quando o mouse sai.</td></tr>
+    </table></div>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="widget" src="img/widget-pt-light.webp" alt="O painel do My Owl Planner com uma tarefa rodando" loading="lazy" /><figcaption>O painel com uma tarefa rodando</figcaption></figure>
+</div>
+
+</div>
+</section>
+<section class="g-sec" id="tasks">
+<div data-lang-show="en">
+<h2><span class="n">3</span> Creating tasks</h2>
+<p class="intro">The form at the top of the panel has four fields. Only the name is required.</p>
+<ol class="numbered">
+  <li><strong>Name:</strong> type in <span class="ui">New task…</span>. Press <span class="ui">Enter</span> or <span class="ui">+</span> to add.</li>
+  <li><strong>Category:</strong> optional. It colors the card and groups the statistics. See <a href="#edit">categories</a>.</li>
+  <li><strong>Estimate:</strong> how long you think it should take. The default is <code>30min</code>.</li>
+  <li><strong>When:</strong> what happens to the task once it's created.</li>
+</ol>
+<h4>Estimate formats it understands</h4>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><th>You type</th><th>It means</th></tr>
+  <tr><td><code>30</code></td><td>30 minutes (a bare number is minutes)</td></tr>
+  <tr><td><code>45min</code></td><td>45 minutes</td></tr>
+  <tr><td><code>2h</code></td><td>2 hours</td></tr>
+  <tr><td><code>1h30</code></td><td>1 hour and 30 minutes</td></tr>
+  <tr><td><code>1.5h</code> or <code>1,5h</code></td><td>1 hour and 30 minutes</td></tr>
+  <tr><td><code>1:30</code></td><td>1 hour and 30 minutes</td></tr>
+</table></div>
+<h4>"When" options</h4>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>▶ Start now</td><td>Creates the task and starts the clock immediately.</td></tr>
+  <tr><td>⏸ Keep in the list (start later)</td><td>Creates it without starting. You press play whenever you want.</td></tr>
+  <tr><td>🗓 For a day (no time)…</td><td>Plans it for a date. It stays in the list with that day on it.</td></tr>
+  <tr><td>📅 Schedule a time…</td><td>Sets a date and time. When the time comes, the owl reminds you to start (if <a href="#notifications">that notification</a> is on), and the dashboard measures how late you started.</td></tr>
+</table></div>
+<div class="tip"><b class="t">Tip</b><p>Don't worry about getting the estimate right. The point is to compare it with what really happens. After a few weeks, the dashboard shows whether you tend to under- or overestimate each kind of task.</p></div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">3</span> Criando tarefas</h2>
+<p class="intro">O formulário no topo do painel tem quatro campos. Só o nome é obrigatório.</p>
+<ol class="numbered">
+  <li><strong>Nome:</strong> escreva em <span class="ui">Nova tarefa…</span>. Aperte <span class="ui">Enter</span> ou <span class="ui">+</span> para adicionar.</li>
+  <li><strong>Categoria:</strong> opcional. Dá cor ao cartão e agrupa as estatísticas. Veja <a href="#edit">categorias</a>.</li>
+  <li><strong>Tempo estimado:</strong> quanto você acha que vai levar. O padrão é <code>30min</code>.</li>
+  <li><strong>Quando:</strong> o que acontece com a tarefa depois de criada.</li>
+</ol>
+<h4>Formatos de tempo que ele entende</h4>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><th>Você escreve</th><th>Significa</th></tr>
+  <tr><td><code>30</code></td><td>30 minutos (número sozinho é minuto)</td></tr>
+  <tr><td><code>45min</code></td><td>45 minutos</td></tr>
+  <tr><td><code>2h</code></td><td>2 horas</td></tr>
+  <tr><td><code>1h30</code></td><td>1 hora e 30 minutos</td></tr>
+  <tr><td><code>1,5h</code> ou <code>1.5h</code></td><td>1 hora e 30 minutos</td></tr>
+  <tr><td><code>1:30</code></td><td>1 hora e 30 minutos</td></tr>
+</table></div>
+<h4>Opções do "Quando"</h4>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>▶ Começar agora</td><td>Cria a tarefa e já começa a contar o tempo.</td></tr>
+  <tr><td>⏸ Deixar na lista (dou play depois)</td><td>Cria sem começar. Você dá o play quando quiser.</td></tr>
+  <tr><td>🗓 Para um dia (sem horário)…</td><td>Planeja para uma data. Fica na lista com o dia marcado.</td></tr>
+  <tr><td>📅 Agendar horário…</td><td>Define data e hora. Na hora marcada, a coruja lembra de começar (se <a href="#notifications">esse aviso</a> estiver ligado), e o dashboard mede quanto você atrasou para começar.</td></tr>
+</table></div>
+<div class="tip"><b class="t">Dica</b><p>Não se preocupe em acertar a estimativa. A graça é comparar com o que acontece de verdade. Depois de algumas semanas, o dashboard mostra se você costuma subestimar ou superestimar cada tipo de tarefa.</p></div>
+
+</div>
+</section>
+<section class="g-sec" id="list">
+<div data-lang-show="en">
+<h2><span class="n">4</span> The task list</h2>
+<p class="intro">Each task is a card. The list keeps itself in a sensible order:</p>
+<ol>
+  <li>the task that is <strong>running</strong> always comes first;</li>
+  <li>then tasks with a <strong>date or time</strong>, soonest first;</li>
+  <li>then tasks with <strong>no date</strong>, in the order you want. Drag them to reorder.</li>
+</ol>
+<h4>What's on a card</h4>
+<ul>
+  <li><strong>The circle</strong> on the left finishes the task (<span class="ui">Finish</span>). See <a href="#finish">Finishing a task</a>.</li>
+  <li><strong>Name, category and estimate</strong>, plus the scheduled day or time if there is one.</li>
+  <li><strong>Time left</strong> (<em>"15min left"</em>) or, once over the estimate, how far over (<em>"+10min over"</em>). A running task also shows the expected end time.</li>
+  <li><strong>A thin progress line</strong> with the same colors as the <a href="#bar">bar</a>.</li>
+  <li><strong>Play / Pause / Resume</strong> on the right.</li>
+  <li><span class="ui">⋯</span> opens edit. <strong>Double-clicking</strong> the card does the same.</li>
+</ul>
+<h4>Finished tasks</h4>
+<p>Finished tasks move to <span class="ui">Finished (n)</span> at the bottom. Click it to expand. <span class="ui">archive finished</span> clears them from the list but <strong>keeps them in the history</strong>, so the dashboard still counts them.</p>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">4</span> A lista de tarefas</h2>
+<p class="intro">Cada tarefa é um cartão. A lista se organiza sozinha:</p>
+<ol>
+  <li>a tarefa que está <strong>rodando</strong> sempre vem primeiro;</li>
+  <li>depois, as que têm <strong>dia ou horário</strong>, da mais próxima para a mais distante;</li>
+  <li>por último, as <strong>sem data</strong>, na ordem que você quiser. Arraste para reordenar.</li>
+</ol>
+<h4>O que tem em um cartão</h4>
+<ul>
+  <li><strong>O círculo</strong> à esquerda finaliza a tarefa (<span class="ui">Finalizar</span>). Veja <a href="#finish">Finalizando uma tarefa</a>.</li>
+  <li><strong>Nome, categoria e estimativa</strong>, além do dia ou horário marcado, se houver.</li>
+  <li><strong>Quanto falta</strong> (<em>"faltam 15min"</em>) ou, passado o estimado, quanto passou (<em>"+10min além"</em>). Com a tarefa rodando, mostra também o horário previsto para terminar.</li>
+  <li><strong>Uma linha fina de progresso</strong>, com as mesmas cores da <a href="#bar">barra</a>.</li>
+  <li><strong>Play / Pausar / Retomar</strong>, à direita.</li>
+  <li><span class="ui">⋯</span> abre a edição. <strong>Dois cliques</strong> no cartão fazem o mesmo.</li>
+</ul>
+<h4>Tarefas finalizadas</h4>
+<p>As finalizadas vão para <span class="ui">Finalizadas (n)</span>, no fim da lista. Clique para expandir. <span class="ui">arquivar finalizadas</span> tira elas da lista, mas <strong>mantém no histórico</strong>, então o dashboard continua contando.</p>
+
+</div>
+</section>
+<section class="g-sec" id="play">
+<div data-lang-show="en">
+<h2><span class="n">5</span> Play and pause</h2>
+<p class="intro"><strong>Only one task runs at a time.</strong> If you press play on another task, the current one is paused automatically with the reason "Other task". That's how the app helps you stay on one thing.</p>
+<div class="with-fig">
+  <div>
+    <h3>How are you feeling before you start?</h3>
+    <p>When you press play on a task for the first time, the owl asks how you feel, with five emojis: <strong>Drained, Down, Okay, Good, Great</strong>. It's optional: <span class="ui">Skip and start</span> starts without answering. You can turn this question off in <a href="#settings">Settings → Notifications</a>.</p>
+    <p>Why answer? When you finish, it asks again. Over time, the dashboard shows which kinds of work leave you better or worse.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-mood" src="img/guide/dlg-mood-en-light.webp" alt="Mood question before starting a task" loading="lazy" /><figcaption>Mood check before starting</figcaption></figure>
+</div>
+<div class="with-fig">
+  <div>
+    <h3>Pausing: why did you stop?</h3>
+    <p>When you pause, the app asks for the reason. This is what turns interruptions into numbers you can act on.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><td>☕ Break</td><td>A planned rest. <strong>Doesn't count as lost time.</strong></td></tr>
+      <tr><td>🔀 Other task</td><td>Something else needed your attention.</td></tr>
+      <tr><td>⚡ Interruption</td><td>Something unexpected: a call, a meeting, a colleague.</td></tr>
+      <tr><td>🌀 Procrastination</td><td>Honesty helps here; nobody else sees it.</td></tr>
+      <tr><td>… Other</td><td>Anything else. Use the detail field to describe it.</td></tr>
+    </table></div>
+    <p><strong>Detail (optional):</strong> a short note that shows up later in the history.</p>
+    <p><strong>And then?</strong></p>
+    <ul>
+      <li><strong>I'll resume when I can (stays in the list)</strong>, the default.</li>
+      <li><strong>Reschedule to a time</strong>: pick a new date and time to start again.</li>
+      <li><strong>Reschedule to a day</strong>: move it to another date, no time.</li>
+    </ul>
+    <p>Rescheduling shows on the card (<em>"📅 resume tomorrow 09:00"</em>) and is counted in the dashboard.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-pause" src="img/guide/dlg-pause-en-light.webp" alt="Pause dialog with reasons and rescheduling options" loading="lazy" /><figcaption>The pause dialog</figcaption></figure>
+</div>
+<div class="tip"><b class="t">Over the estimate?</b><p>Nothing stops. The clock keeps counting, the bar turns red and the card shows how far over you are. Finish when you're done, or pause and reschedule.</p></div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">5</span> Play e pausa</h2>
+<p class="intro"><strong>Só uma tarefa roda por vez.</strong> Se você der play em outra, a atual é pausada sozinha com o motivo "Outra tarefa". É assim que o app te ajuda a ficar em uma coisa de cada vez.</p>
+<div class="with-fig">
+  <div>
+    <h3>Como você está antes de começar?</h3>
+    <p>Quando você dá o primeiro play em uma tarefa, a coruja pergunta como você está, com cinco emojis: <strong>Esgotado, Abatido, Neutro, Bem, Ótimo</strong>. É opcional: <span class="ui">Pular e começar</span> começa sem responder. Dá para desligar essa pergunta em <a href="#settings">Configurações → Notificações</a>.</p>
+    <p>Para que responder? Ao finalizar, ela pergunta de novo. Com o tempo, o dashboard mostra que tipo de trabalho te deixa melhor ou pior.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-mood" src="img/guide/dlg-mood-pt-light.webp" alt="Pergunta de humor antes de começar a tarefa" loading="lazy" /><figcaption>Como você está, antes de começar</figcaption></figure>
+</div>
+<div class="with-fig">
+  <div>
+    <h3>Pausando: por que você parou?</h3>
+    <p>Ao pausar, o app pergunta o motivo. É isso que transforma interrupções em números que você consegue usar.</p>
+    <div class="tbl-wrap"><table class="tbl">
+      <tr><td>☕ Intervalo</td><td>Um descanso planejado. <strong>Não conta como tempo perdido.</strong></td></tr>
+      <tr><td>🔀 Outra tarefa</td><td>Outra coisa precisou da sua atenção.</td></tr>
+      <tr><td>⚡ Imprevisto</td><td>Algo inesperado: uma ligação, uma reunião, um colega.</td></tr>
+      <tr><td>🌀 Procrastinação</td><td>Aqui vale ser sincero; ninguém mais vê.</td></tr>
+      <tr><td>… Outro</td><td>Qualquer outra coisa. Use o detalhe para descrever.</td></tr>
+    </table></div>
+    <p><strong>Detalhe (opcional):</strong> uma anotação curta que aparece depois no histórico.</p>
+    <p><strong>E depois?</strong></p>
+    <ul>
+      <li><strong>Retomo quando der (fica na lista)</strong>, o padrão.</li>
+      <li><strong>Reagendar para um horário</strong>: escolha nova data e hora para voltar.</li>
+      <li><strong>Reagendar para um dia</strong>: passa para outra data, sem horário.</li>
+    </ul>
+    <p>O reagendamento aparece no cartão (<em>"📅 retomar amanhã 09:00"</em>) e é contado no dashboard.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-pause" src="img/guide/dlg-pause-pt-light.webp" alt="Janela de pausa com motivos e opções de reagendar" loading="lazy" /><figcaption>A janela de pausa</figcaption></figure>
+</div>
+<div class="tip"><b class="t">Passou do tempo estimado?</b><p>Nada trava. O relógio continua contando, a barra fica vermelha e o cartão mostra quanto você passou. Finalize quando terminar, ou pause e reagende.</p></div>
+
+</div>
+</section>
+<section class="g-sec" id="finish">
+<div data-lang-show="en">
+<h2><span class="n">6</span> Finishing a task</h2>
+<div class="with-fig">
+  <div>
+    <p class="intro">Click the <strong>circle</strong> on the card. A short review opens; it takes a few seconds and is what gives meaning to your statistics.</p>
+    <ul>
+      <li>The top shows the <strong>estimate vs. time worked</strong> (for example <em>"Estimated 1h30 · worked 40min (−50min)"</em>).</li>
+      <li><strong>✓ Done</strong> or <strong>✗ Not done</strong>: be honest. A task you dropped also counts, and the completion rate reflects it.</li>
+      <li><strong>What got in the way? (optional):</strong> tick the reasons and how many minutes each took: other tasks in the same period, procrastination, interruption, other. <strong>The minutes come prefilled from your pauses</strong>; adjust them if needed.</li>
+      <li><strong>How you were:</strong> mood <em>before</em> (already filled if you answered at the start) and <em>after</em>.</li>
+      <li><strong>Note:</strong> anything worth remembering about this task.</li>
+    </ul>
+    <p>Save, and the task moves to <span class="ui">Finished</span>. Finished it by mistake? Open it there and use <span class="ui">Reopen</span>.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-finish" src="img/guide/dlg-finish-en-light.webp" alt="Finish dialog with result, what got in the way and mood" loading="lazy" /><figcaption>The finish review</figcaption></figure>
+</div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">6</span> Finalizando uma tarefa</h2>
+<div class="with-fig">
+  <div>
+    <p class="intro">Clique no <strong>círculo</strong> do cartão. Abre um balanço rápido: leva poucos segundos e é o que dá sentido às suas estatísticas.</p>
+    <ul>
+      <li>No topo, o <strong>estimado × trabalhado</strong> (por exemplo <em>"Estimado 1h30 · trabalhado 40min (−50min)"</em>).</li>
+      <li><strong>✓ Concluída</strong> ou <strong>✗ Não concluída</strong>: seja sincero. Tarefa abandonada também conta, e a taxa de conclusão mostra isso.</li>
+      <li><strong>O que atrapalhou? (opcional):</strong> marque os motivos e quantos minutos cada um tomou: outras tarefas no mesmo período, procrastinação, imprevisto, outro. <strong>Os minutos já vêm preenchidos a partir das suas pausas</strong>; ajuste se precisar.</li>
+      <li><strong>Como você estava:</strong> humor <em>antes</em> (já marcado, se você respondeu ao começar) e <em>depois</em>.</li>
+      <li><strong>Observação:</strong> o que valer a pena lembrar sobre essa tarefa.</li>
+    </ul>
+    <p>Salve, e a tarefa vai para <span class="ui">Finalizadas</span>. Finalizou sem querer? Abra a tarefa lá e use <span class="ui">Reabrir</span>.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-finish" src="img/guide/dlg-finish-pt-light.webp" alt="Janela de finalizar com resultado, o que atrapalhou e humor" loading="lazy" /><figcaption>O balanço ao finalizar</figcaption></figure>
+</div>
+
+</div>
+</section>
+<section class="g-sec" id="edit">
+<div data-lang-show="en">
+<h2><span class="n">7</span> Edit, delete and categories</h2>
+<div class="with-fig">
+  <div>
+    <h3>Editing a task</h3>
+    <p>Click <span class="ui">⋯</span> or double-click the card. You can change the name, category, estimate and the date or time. If the task has already been worked on, the history of sessions is kept.</p>
+    <p><strong>Delete</strong> is in the same window. Deleting removes the task and its history for good, so if you only want it out of sight, finishing and archiving is usually better.</p>
+    <h3>Categories</h3>
+    <p>Click <span class="ui">🏷</span> in the panel header. Create categories with a <strong>name and a color</strong> (for example <em>Work</em>, <em>Study</em>, <em>Freelance</em>, <em>Health</em>). The color appears on the card and in the dashboard charts, where you can compare focus, accuracy and mood by category.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-edit" src="img/guide/dlg-edit-en-light.webp" alt="Edit task dialog" loading="lazy" /><figcaption>Editing a task</figcaption></figure>
+</div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">7</span> Editar, excluir e categorias</h2>
+<div class="with-fig">
+  <div>
+    <h3>Editando uma tarefa</h3>
+    <p>Clique em <span class="ui">⋯</span> ou dê dois cliques no cartão. Dá para mudar o título, a categoria, o tempo estimado, o dia e o horário. Se a tarefa já foi trabalhada, o histórico das sessões é mantido.</p>
+    <p><span class="ui">Excluir</span> fica na mesma janela. Excluir apaga a tarefa e o histórico dela de vez; se você só quer tirá-la da frente, normalmente é melhor finalizar e arquivar.</p>
+    <h3>Categorias</h3>
+    <p>Clique em <span class="ui">🏷</span> no topo do painel. Crie categorias com <strong>nome e cor</strong> (por exemplo <em>Trabalho</em>, <em>Estudo</em>, <em>Freelance</em>, <em>Saúde</em>). A cor aparece no cartão e nos gráficos do dashboard, onde você compara foco, precisão e humor por categoria.</p>
+  </div>
+  <figure class="fig sm"><img class="js-shot" data-shot-name="guide/dlg-edit" src="img/guide/dlg-edit-pt-light.webp" alt="Janela de editar tarefa" loading="lazy" /><figcaption>Editando uma tarefa</figcaption></figure>
+</div>
+
+</div>
+</section>
+<section class="g-sec" id="bar">
+<div data-lang-show="en">
+<h2><span class="n">8</span> The progress bar</h2>
+<p class="intro">When you collapse the panel, a thin line takes its place on the edge of the screen. It fills up as the current task's estimate goes by, so you can feel the time passing without opening anything.</p>
+<h4>Colors</h4>
+<div class="colors">
+  <span><i style="background:hsl(140 55% 60%)"></i> on track</span>
+  <span><i style="background:hsl(55 70% 60%)"></i> getting close</span>
+  <span><i style="background:hsl(28 75% 62%)"></i> final stretch</span>
+  <span><i style="background:#e08a6d"></i> over the estimate (blinks)</span>
+  <span><i style="background:#e8c07d"></i> paused</span>
+</div>
+<h4>When it shows: every now and then (recommended) or always</h4>
+<p>By default the bar works in <strong>peek mode</strong>: it shows up gently for about <strong>3 seconds</strong> every few minutes (1 to 5, you choose; the default is 2) and fades away. That way it never sits on top of window buttons like the close <strong>X</strong>. It also appears on its own when you start, pause or run over a task. Prefer it fixed on screen? Choose <span class="ui">Always visible</span> in the settings.</p>
+<h4>Other things you can adjust</h4>
+<ul>
+  <li><strong>Position:</strong> top, bottom, left or right of the screen.</li>
+  <li><strong>Thickness:</strong> thin, medium or thick.</li>
+  <li><strong>Click to open:</strong> clicking the bar opens the panel. With <em>Open the bar on hover</em> on, just resting the mouse on it is enough.</li>
+  <li><strong>Panel side:</strong> with the bar at the top or bottom, choose whether the panel opens on the left or right.</li>
+</ul>
+<p>The bar stays above every window, and if a game or video goes full screen, it puts itself back on top afterward.</p>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">8</span> A barra de progresso</h2>
+<p class="intro">Quando você recolhe o painel, uma linha fina toma o lugar dele na borda da tela. Ela vai enchendo conforme o tempo estimado da tarefa atual passa, para você sentir o tempo correndo sem precisar abrir nada.</p>
+<h4>Cores</h4>
+<div class="colors">
+  <span><i style="background:hsl(140 55% 60%)"></i> no ritmo</span>
+  <span><i style="background:hsl(55 70% 60%)"></i> chegando perto</span>
+  <span><i style="background:hsl(28 75% 62%)"></i> reta final</span>
+  <span><i style="background:#e08a6d"></i> passou do estimado (pisca)</span>
+  <span><i style="background:#e8c07d"></i> pausada</span>
+</div>
+<h4>Quando ela aparece: de tempos em tempos (recomendado) ou sempre</h4>
+<p>Por padrão, a barra funciona no <strong>modo espiar</strong>: aparece de leve por uns <strong>3 segundos</strong> a cada poucos minutos (de 1 a 5, você escolhe; o padrão é 2) e some. Assim ela nunca fica por cima dos botões das janelas, como o <strong>X</strong> de fechar. Ela também aparece sozinha quando você começa, pausa ou estoura o tempo de uma tarefa. Prefere fixa na tela? Escolha <span class="ui">Sempre visível</span> nas configurações.</p>
+<h4>O que mais dá para ajustar</h4>
+<ul>
+  <li><strong>Posição:</strong> topo, base, esquerda ou direita da tela.</li>
+  <li><strong>Espessura:</strong> fina, média ou grossa.</li>
+  <li><strong>Clique para abrir:</strong> clicar na barra abre o painel. Com <em>Abrir a barra ao passar o mouse</em> ligado, basta encostar o mouse.</li>
+  <li><strong>Lado do painel:</strong> com a barra no topo ou na base, escolha se o painel abre à esquerda ou à direita.</li>
+</ul>
+<p>A barra fica acima de todas as janelas, e se um jogo ou vídeo entrar em tela cheia, ela se recoloca por cima depois.</p>
+
+</div>
+</section>
+<section class="g-sec" id="taskbar">
+<div data-lang-show="en">
+<h2><span class="n">9</span> Taskbar button and tray menu</h2>
+<h3>Taskbar button</h3>
+<p>The owl on the Windows taskbar works like a mini progress bar: the button <strong>fills up</strong> as the task runs, turns <strong>yellow on pause</strong> and <strong>red in overtime</strong>. One click opens the panel; another click collapses it.</p>
+<h3>Tray menu (owl next to the clock)</h3>
+<p>Right-click the owl near the clock:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>Show / hide</td><td>Shows or hides the panel and the bar.</td></tr>
+  <tr><td>📊 Open dashboard</td><td>Opens your statistics.</td></tr>
+  <tr><td>⚙ Settings…</td><td>Opens the settings window.</td></tr>
+  <tr><td>🔔 Reminder during the task</td><td>Shows and changes the reminder interval.</td></tr>
+  <tr><td>🧪 Open demo mode</td><td>Opens a separate copy of the app filled with sample data.</td></tr>
+  <tr><td>Quit</td><td>Closes the app.</td></tr>
+</table></div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">9</span> Barra de tarefas e menu da bandeja</h2>
+<h3>Botão na barra de tarefas</h3>
+<p>A coruja na barra de tarefas do Windows funciona como uma mini barra de progresso: o botão <strong>vai enchendo</strong> conforme a tarefa roda, fica <strong>amarelo na pausa</strong> e <strong>vermelho no tempo extra</strong>. Um clique abre o painel; outro recolhe.</p>
+<h3>Menu da bandeja (coruja perto do relógio)</h3>
+<p>Clique com o botão direito na coruja perto do relógio:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>Mostrar / ocultar</td><td>Mostra ou esconde o painel e a barra.</td></tr>
+  <tr><td>📊 Abrir dashboard</td><td>Abre as suas estatísticas.</td></tr>
+  <tr><td>⚙ Configurações…</td><td>Abre a janela de configurações.</td></tr>
+  <tr><td>🔔 Lembrete durante a tarefa</td><td>Mostra e muda o intervalo do lembrete.</td></tr>
+  <tr><td>🧪 Abrir modo demonstração</td><td>Abre uma cópia separada do app com dados de exemplo.</td></tr>
+  <tr><td>Sair</td><td>Fecha o app.</td></tr>
+</table></div>
+
+</div>
+</section>
+<section class="g-sec" id="notifications">
+<div data-lang-show="en">
+<h2><span class="n">10</span> Notifications and messages</h2>
+<p class="intro">Notifications come out of the bar itself, with the owl, and an optional hoot. Each kind can be turned on or off in <a href="#settings">Settings → Notifications</a>.</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>🔔 Reminder</td><td>Every few minutes while a task runs (5, 10, 15, 20, 30 or 60; default 10), with how much time is left.</td></tr>
+  <tr><td>⏰ Time's up</td><td>When the estimate runs out.</td></tr>
+  <tr><td>📅 Time to start</td><td>At the scheduled time of a task.</td></tr>
+  <tr><td>✅ Done</td><td>When you finish, with the time worked vs. the estimate.</td></tr>
+</table></div>
+<h4>Messages in notifications</h4>
+<p>Each notification can carry an extra line that changes with the moment (start, middle, final stretch, time's up, time to start, done). Choose the tone: <strong>All</strong>, <strong>Motivating</strong>, <strong>Funny</strong> or <strong>Off</strong>.</p>
+<h4>My messages</h4>
+<p>Write your own, one per line; they rotate together with the app's. With no tag, they appear during a task. To use one at another moment, start the line with a tag:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td><code>[done]</code></td><td>when you finish a task</td></tr>
+  <tr><td><code>[time up]</code></td><td>when the estimate runs out</td></tr>
+  <tr><td><code>[start]</code></td><td>at the scheduled start time</td></tr>
+  <tr><td><code>{task}</code> / <code>{time}</code></td><td>are replaced by the task name and the time left</td></tr>
+</table></div>
+<p>Example: <code>[done] Nice work, {task} is done!</code>. Use <span class="ui">Test alert</span> to see how they look.</p>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">10</span> Avisos e mensagens</h2>
+<p class="intro">Os avisos saem da própria barra, com a coruja e um pio opcional. Cada tipo pode ser ligado ou desligado em <a href="#settings">Configurações → Notificações</a>.</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>🔔 Lembrete</td><td>A cada poucos minutos enquanto uma tarefa roda (5, 10, 15, 20, 30 ou 60; padrão 10), com quanto falta.</td></tr>
+  <tr><td>⏰ Tempo esgotado</td><td>Quando o tempo estimado acaba.</td></tr>
+  <tr><td>📅 Hora de começar</td><td>No horário agendado de uma tarefa.</td></tr>
+  <tr><td>✅ Concluída</td><td>Ao finalizar, com o tempo trabalhado × estimado.</td></tr>
+</table></div>
+<h4>Mensagens nos avisos</h4>
+<p>Cada aviso pode trazer uma frase a mais, que muda com o momento (começo, meio, reta final, tempo esgotado, hora de começar, conclusão). Escolha o tom: <strong>Todas</strong>, <strong>Motivadoras</strong>, <strong>Bem-humoradas</strong> ou <strong>Desligado</strong>.</p>
+<h4>Minhas mensagens</h4>
+<p>Escreva as suas, uma por linha; elas entram no rodízio junto com as do app. Sem etiqueta, aparecem durante a tarefa. Para usar em outro momento, comece a linha com uma etiqueta:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td><code>[concluída]</code></td><td>quando você finaliza uma tarefa</td></tr>
+  <tr><td><code>[esgotado]</code></td><td>quando o tempo estimado acaba</td></tr>
+  <tr><td><code>[começar]</code></td><td>no horário agendado para começar</td></tr>
+  <tr><td><code>{tarefa}</code> / <code>{tempo}</code></td><td>viram o nome da tarefa e o tempo que falta</td></tr>
+</table></div>
+<p>Exemplo: <code>[concluída] Mandou bem, {tarefa} já era!</code>. Use <span class="ui">Testar aviso</span> para ver como fica.</p>
+
+</div>
+</section>
+<section class="g-sec" id="dashboard">
+<div data-lang-show="en">
+<h2><span class="n">11</span> Dashboard</h2>
+<p class="intro">Open it with <span class="ui">📊</span> in the panel or from the tray. It has two tabs: <strong>Day</strong>, to look at one day in detail, and <strong>Period</strong>, to see trends over weeks, months or years. Everything is calculated on your PC from your own tasks.</p>
+<h3>Day</h3>
+<figure class="fig big"><img class="js-shot" data-shot-name="dashboard-day" src="img/dashboard-day-en-light.webp" alt="Dashboard, Day view" loading="lazy" /><figcaption>Day view (demo data)</figcaption></figure>
+<p>Use the arrows or <span class="ui">Today</span> to move between days.</p>
+<div class="kpis">
+  <div><b>Focus time</b><span>Total time with a task running that day, and how many tasks you worked on.</span></div>
+  <div><b>Finished</b><span>Tasks finished that day, split into done and not done.</span></div>
+  <div><b>Estimate accuracy</b><span>Time worked ÷ time estimated, for finished tasks. 100% is spot on; above means it took longer.</span></div>
+  <div><b>Lost time</b><span>Minutes lost to interruptions, other tasks, procrastination and other reasons. <strong>Breaks don't count.</strong></span></div>
+  <div><b>Pauses</b><span>How many times you paused, and why.</span></div>
+  <div><b>Mood</b><span>Average before → after, for tasks with both answers.</span></div>
+</div>
+<ul>
+  <li><strong>Timeline:</strong> each work session across the hours of the day, colored by category. A dashed line marks a pause.</li>
+  <li><strong>Lost time by reason:</strong> where the minutes went.</li>
+  <li><strong>Tasks of the day:</strong> a table with status (done, not done, running, paused, not started), estimate, time worked and the difference.</li>
+</ul>
+<h3>Period</h3>
+<figure class="fig big"><img class="js-shot" data-shot-name="dashboard-period" src="img/dashboard-period-en-light.webp" alt="Dashboard, Period view" loading="lazy" /><figcaption>Period view (demo data)</figcaption></figure>
+<p>Choose <span class="ui">Week</span>, <span class="ui">Month</span>, <span class="ui">Year</span> or <span class="ui">Custom</span>, move with the arrows, or use <span class="ui">Shortcuts…</span>: last 7, 30 or 90 days, this year to date, last 12 months, all time.</p>
+<div class="kpis">
+  <div><b>Average focus per day</b><span>Focus time divided by the days in the period.</span></div>
+  <div><b>Completion rate</b><span>Share of finished tasks marked as done.</span></div>
+  <div><b>Accuracy</b><span>Same as in the Day view, for the whole period, with whether you were faster or slower than estimated.</span></div>
+  <div><b>Lost time</b><span>Total and by reason, again without breaks.</span></div>
+  <div><b>Finished tasks</b><span>How many tasks you closed in the period.</span></div>
+  <div><b>Getting started</b><span>Average delay between the scheduled time and when you actually pressed play, plus how many times you rescheduled.</span></div>
+</div>
+<ul>
+  <li><strong>Focus time per day / week / month:</strong> stacked by category. <strong>Click a bar</strong> to open that day in the Day view.</li>
+  <li><strong>Done × not done:</strong> how your completion changes over time.</li>
+  <li><strong>Accuracy by category:</strong> which kinds of tasks you misjudge the most.</li>
+  <li><strong>Mood before and after, by category:</strong> average from 1 (😫) to 5 (😄). Shows what energizes you and what drains you.</li>
+  <li><strong>Lost time:</strong> evolution by reason.</li>
+  <li><strong>When you're most productive:</strong> your focus spread across the hours of the day.</li>
+  <li><strong>View as table:</strong> every chart can also be read as a table.</li>
+</ul>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">11</span> Dashboard</h2>
+<p class="intro">Abra pelo <span class="ui">📊</span> do painel ou pela bandeja. Ele tem duas abas: <strong>Dia</strong>, para olhar um dia em detalhe, e <strong>Período</strong>, para ver tendências em semanas, meses ou anos. Tudo é calculado no seu PC, a partir das suas próprias tarefas.</p>
+<h3>Dia</h3>
+<figure class="fig big"><img class="js-shot" data-shot-name="dashboard-day" src="img/dashboard-day-pt-light.webp" alt="Dashboard, visão Dia" loading="lazy" /><figcaption>Visão Dia (dados de demonstração)</figcaption></figure>
+<p>Use as setas ou <span class="ui">Hoje</span> para andar entre os dias.</p>
+<div class="kpis">
+  <div><b>Tempo de foco</b><span>Tempo total com uma tarefa rodando no dia, e em quantas tarefas você trabalhou.</span></div>
+  <div><b>Finalizadas</b><span>Tarefas finalizadas no dia, separadas em concluídas e não concluídas.</span></div>
+  <div><b>Precisão das estimativas</b><span>Tempo trabalhado ÷ tempo estimado, nas tarefas finalizadas. 100% é na mosca; acima disso, levou mais que o previsto.</span></div>
+  <div><b>Tempo perdido</b><span>Minutos perdidos com imprevistos, outras tarefas, procrastinação e outros motivos. <strong>Intervalos não contam.</strong></span></div>
+  <div><b>Pausas</b><span>Quantas vezes você pausou, e por quê.</span></div>
+  <div><b>Humor</b><span>Média antes → depois, nas tarefas com as duas respostas.</span></div>
+</div>
+<ul>
+  <li><strong>Linha do tempo:</strong> cada sessão de trabalho ao longo das horas do dia, com a cor da categoria. A linha tracejada marca uma pausa.</li>
+  <li><strong>Tempo perdido por motivo:</strong> para onde foram os minutos.</li>
+  <li><strong>Tarefas do dia:</strong> uma tabela com a situação (concluída, não concluída, rodando, pausada, não iniciada), o estimado, o trabalhado e a diferença.</li>
+</ul>
+<h3>Período</h3>
+<figure class="fig big"><img class="js-shot" data-shot-name="dashboard-period" src="img/dashboard-period-pt-light.webp" alt="Dashboard, visão Período" loading="lazy" /><figcaption>Visão Período (dados de demonstração)</figcaption></figure>
+<p>Escolha <span class="ui">Semana</span>, <span class="ui">Mês</span>, <span class="ui">Ano</span> ou <span class="ui">Personalizado</span>, ande com as setas ou use os <span class="ui">Atalhos…</span>: últimos 7, 30 ou 90 dias, este ano até hoje, últimos 12 meses, desde o início.</p>
+<div class="kpis">
+  <div><b>Foco médio por dia</b><span>Tempo de foco dividido pelos dias do período.</span></div>
+  <div><b>Taxa de conclusão</b><span>Parte das tarefas finalizadas que foram marcadas como concluídas.</span></div>
+  <div><b>Precisão</b><span>A mesma da visão Dia, para o período todo, dizendo se você foi mais rápido ou mais demorado que o estimado.</span></div>
+  <div><b>Tempo perdido</b><span>Total e por motivo, também sem os intervalos.</span></div>
+  <div><b>Tarefas finalizadas</b><span>Quantas tarefas você fechou no período.</span></div>
+  <div><b>Para começar</b><span>Atraso médio entre o horário agendado e o play de verdade, e quantas vezes você reagendou.</span></div>
+</div>
+<ul>
+  <li><strong>Tempo de foco por dia / semana / mês:</strong> empilhado por categoria. <strong>Clique numa barra</strong> para abrir aquele dia na visão Dia.</li>
+  <li><strong>Concluídas × não concluídas:</strong> como a sua conclusão muda com o tempo.</li>
+  <li><strong>Precisão por categoria:</strong> em que tipo de tarefa você mais erra a estimativa.</li>
+  <li><strong>Humor antes e depois, por categoria:</strong> média de 1 (😫) a 5 (😄). Mostra o que te dá energia e o que te desgasta.</li>
+  <li><strong>Tempo perdido:</strong> a evolução por motivo.</li>
+  <li><strong>Em que horário você rende mais:</strong> o seu foco distribuído pelas horas do dia.</li>
+  <li><strong>Ver como tabela:</strong> todo gráfico também pode ser lido em tabela.</li>
+</ul>
+
+</div>
+</section>
+<section class="g-sec" id="settings">
+<div data-lang-show="en">
+<h2><span class="n">12</span> Settings</h2>
+<p class="intro">Open them with <span class="ui">⚙</span> in the panel or from the tray. Changes are saved instantly.</p>
+<div class="with-fig wide">
+  <div>
+    <h3>General</h3>
+    <ul>
+      <li><strong>Language:</strong> Português, English or Español. Changes the panel, dashboard, tray and notifications.</li>
+      <li><strong>Theme:</strong> Light (default) or Dark. Applies to every window.</li>
+      <li><strong>Start with Windows:</strong> opens the app by itself when you turn on the computer.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-general" src="img/guide/set-general-en-light.webp" alt="Settings, General section" loading="lazy" /></figure>
+</div>
+<div class="with-fig wide">
+  <div>
+    <h3>Bar and panel</h3>
+    <ul>
+      <li><strong>Bar position:</strong> top, bottom, left or right.</li>
+      <li><strong>When to show the bar:</strong> every now and then (recommended) or always visible.</li>
+      <li><strong>Show every:</strong> 1 to 5 minutes, in peek mode.</li>
+      <li><strong>Bar thickness:</strong> thin, medium or thick.</li>
+      <li><strong>Open panel side:</strong> left or right (with the bar at the top or bottom).</li>
+      <li><strong>Open the bar on hover:</strong> off means it opens only on click.</li>
+      <li><strong>Start collapsed to the bar:</strong> when the app opens, show only the bar.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-bar" src="img/guide/set-bar-en-light.webp" alt="Settings, Bar and panel section" loading="lazy" /></figure>
+</div>
+<div class="with-fig wide">
+  <div>
+    <h3>Notifications</h3>
+    <ul>
+      <li><strong>Reminder during the task:</strong> interval or off.</li>
+      <li><strong>Notify when the estimate runs out.</strong></li>
+      <li><strong>Notify at the scheduled start time.</strong></li>
+      <li><strong>Owl hoot:</strong> off means notifications arrive silently.</li>
+      <li><strong>Ask how I'm feeling:</strong> the mood question when starting and finishing.</li>
+      <li><strong>Messages in notifications</strong> and <strong>My messages</strong>: see <a href="#notifications">Notifications</a>.</li>
+      <li><strong>Test alert:</strong> shows a sample right away.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-notify" src="img/guide/set-notify-en-light.webp" alt="Settings, Notifications section" loading="lazy" /></figure>
+</div>
+<div class="with-fig wide">
+  <div>
+    <h3>Data</h3>
+    <p><span class="ui">Back up now</span>, <span class="ui">Open data folder</span> and <span class="ui">Export everything (JSON)</span>. See <a href="#data">Your data and backups</a>.</p>
+    <h3>About</h3>
+    <p>Version and storage, <strong>Check for updates</strong> (and the option to check when the app opens), demo mode, <strong>Report a bug</strong>, <strong>Send a message</strong>, links to follow the project and to meet the maker.</p>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-data" src="img/guide/set-data-en-light.webp" alt="Settings, Data section" loading="lazy" /></figure>
+</div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">12</span> Configurações</h2>
+<p class="intro">Abra pelo <span class="ui">⚙</span> do painel ou pela bandeja. As mudanças são salvas na hora.</p>
+<div class="with-fig wide">
+  <div>
+    <h3>Geral</h3>
+    <ul>
+      <li><strong>Idioma:</strong> Português, English ou Español. Muda o painel, o dashboard, a bandeja e os avisos.</li>
+      <li><strong>Tema:</strong> Claro (padrão) ou Escuro. Vale para todas as janelas.</li>
+      <li><strong>Iniciar com o Windows:</strong> abre o app sozinho ao ligar o computador.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-general" src="img/guide/set-general-pt-light.webp" alt="Configurações, seção Geral" loading="lazy" /></figure>
+</div>
+<div class="with-fig wide">
+  <div>
+    <h3>Barra e painel</h3>
+    <ul>
+      <li><strong>Posição da barra:</strong> topo, base, esquerda ou direita.</li>
+      <li><strong>Quando mostrar a barra:</strong> de tempos em tempos (recomendado) ou sempre visível.</li>
+      <li><strong>Aparecer a cada:</strong> de 1 a 5 minutos, no modo espiar.</li>
+      <li><strong>Espessura da barra:</strong> fina, média ou grossa.</li>
+      <li><strong>Lado do painel aberto:</strong> esquerda ou direita (com a barra no topo ou na base).</li>
+      <li><strong>Abrir a barra ao passar o mouse:</strong> desligado, abre só com clique.</li>
+      <li><strong>Começar recolhido em barra:</strong> ao abrir o app, já mostra só a barra.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-bar" src="img/guide/set-bar-pt-light.webp" alt="Configurações, seção Barra e painel" loading="lazy" /></figure>
+</div>
+<div class="with-fig wide">
+  <div>
+    <h3>Notificações</h3>
+    <ul>
+      <li><strong>Lembrete durante a tarefa:</strong> intervalo ou desligado.</li>
+      <li><strong>Avisar quando o tempo estimado acabar.</strong></li>
+      <li><strong>Avisar na hora agendada para começar.</strong></li>
+      <li><strong>Pio de coruja nos avisos:</strong> desligado, os avisos chegam em silêncio.</li>
+      <li><strong>Perguntar como estou me sentindo:</strong> a pergunta de humor ao começar e ao finalizar.</li>
+      <li><strong>Mensagens nos avisos</strong> e <strong>Minhas mensagens</strong>: veja <a href="#notifications">Avisos</a>.</li>
+      <li><strong>Testar aviso:</strong> mostra um exemplo na hora.</li>
+    </ul>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-notify" src="img/guide/set-notify-pt-light.webp" alt="Configurações, seção Notificações" loading="lazy" /></figure>
+</div>
+<div class="with-fig wide">
+  <div>
+    <h3>Dados</h3>
+    <p><span class="ui">Fazer backup agora</span>, <span class="ui">Abrir pasta dos dados</span> e <span class="ui">Exportar tudo (JSON)</span>. Veja <a href="#data">Seus dados e backups</a>.</p>
+    <h3>Sobre</h3>
+    <p>Versão e armazenamento, <strong>Verificar atualizações</strong> (e a opção de procurar ao abrir), modo demonstração, <strong>Reportar um bug</strong>, <strong>Enviar uma mensagem</strong>, links para seguir o projeto e para conhecer o criador.</p>
+  </div>
+  <figure class="fig"><img class="js-shot" data-shot-name="guide/set-data" src="img/guide/set-data-pt-light.webp" alt="Configurações, seção Dados" loading="lazy" /></figure>
+</div>
+
+</div>
+</section>
+<section class="g-sec" id="data">
+<div data-lang-show="en">
+<h2><span class="n">13</span> Your data and backups</h2>
+<ul>
+  <li>Everything stays <strong>only on your computer</strong>, in a local database at <code>%APPDATA%\my-owl-planner-lite</code>. No account, no server, no tracking.</li>
+  <li>An <strong>automatic backup</strong> is made every day; the 10 most recent are kept.</li>
+  <li><span class="ui">Back up now</span> makes one on demand. <span class="ui">Open data folder</span> shows where the files are.</li>
+  <li><span class="ui">Export everything (JSON)</span> saves all your tasks, sessions, pauses and categories in an open format.</li>
+  <li>Uninstalling or updating the app does not delete your data.</li>
+</ul>
+<div class="tip"><b class="t">Changing computers?</b><p>Copy the <code>%APPDATA%\my-owl-planner-lite</code> folder to the same place on the new PC before opening the app there.</p></div>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">13</span> Seus dados e backups</h2>
+<ul>
+  <li>Tudo fica <strong>só no seu computador</strong>, em um banco de dados local em <code>%APPDATA%\my-owl-planner-lite</code>. Sem conta, sem servidor, sem rastreamento.</li>
+  <li>Um <strong>backup automático</strong> é feito todo dia; os 10 mais recentes são guardados.</li>
+  <li><span class="ui">Fazer backup agora</span> faz um na hora. <span class="ui">Abrir pasta dos dados</span> mostra onde estão os arquivos.</li>
+  <li><span class="ui">Exportar tudo (JSON)</span> salva todas as suas tarefas, sessões, pausas e categorias em um formato aberto.</li>
+  <li>Desinstalar ou atualizar o app não apaga os seus dados.</li>
+</ul>
+<div class="tip"><b class="t">Vai trocar de computador?</b><p>Copie a pasta <code>%APPDATA%\my-owl-planner-lite</code> para o mesmo lugar no PC novo antes de abrir o app lá.</p></div>
+
+</div>
+</section>
+<section class="g-sec" id="demo">
+<div data-lang-show="en">
+<h2><span class="n">14</span> Demo mode</h2>
+<p>Want to see the dashboard full before you have your own history? Use <span class="ui">tray → 🧪 Open demo mode</span> (or the button in Settings → About). It opens a separate copy of the app with about <strong>two years of simulated data</strong>, marked as <em>DEMO</em>. Nothing there mixes with your real tasks. <span class="ui">🧪 Recreate demo data</span> starts it over.</p>
+
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">14</span> Modo demonstração</h2>
+<p>Quer ver o dashboard cheio antes de ter o seu próprio histórico? Use <span class="ui">bandeja → 🧪 Abrir modo demonstração</span> (ou o botão em Configurações → Sobre). Abre uma cópia separada do app com uns <strong>dois anos de dados simulados</strong>, marcada como <em>DEMONSTRAÇÃO</em>. Nada dali se mistura com as suas tarefas de verdade. <span class="ui">🧪 Recriar dados de demonstração</span> começa tudo de novo.</p>
+
+</div>
+</section>
+<section class="g-sec" id="help">
+<div data-lang-show="en">
+<h2><span class="n">15</span> Help and contact</h2>
+<ul>
+  <li><strong>Report a bug:</strong> in <span class="ui">Settings → About → Report a bug</span>. It opens a form on GitHub with the app and Windows versions already filled in. Or go straight to <a href="https://github.com/gabrielnecastro/my-owl-planner-lite/issues/new/choose">GitHub Issues</a>.</li>
+  <li><strong>Send a message:</strong> ideas, questions or feedback by email at <a href="mailto:gabriel@gabrielcastro.net">gabriel@gabrielcastro.net</a>.</li>
+  <li><strong>Follow:</strong> <a href="https://www.instagram.com/myowlplanner/">Instagram</a> and <a href="https://www.linkedin.com/company/myowlplanner/">LinkedIn</a>.</li>
+  <li>More quick answers in the <a href="./#faq">FAQ</a>.</li>
+</ul>
+<div class="g-end reveal">
+  <h2>Ready to try it?</h2>
+  <p class="muted" style="margin:0">Free · Windows 10 and 11 · version <span class="js-ver">1.0.0</span></p>
+  <div class="ctas"><a class="btn btn-primary js-download" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest">Download for Windows</a><a class="btn btn-ghost" href="#install">Back to installation</a></div>
+</div>
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">15</span> Ajuda e contato</h2>
+<ul>
+  <li><strong>Reportar um bug:</strong> em <span class="ui">Configurações → Sobre → Reportar um bug</span>. Abre um formulário no GitHub com a versão do app e do Windows já preenchidas. Ou vá direto ao <a href="https://github.com/gabrielnecastro/my-owl-planner-lite/issues/new/choose">GitHub Issues</a>.</li>
+  <li><strong>Enviar uma mensagem:</strong> ideias, dúvidas ou sugestões por e-mail em <a href="mailto:gabriel@gabrielcastro.net">gabriel@gabrielcastro.net</a>.</li>
+  <li><strong>Acompanhe:</strong> <a href="https://www.instagram.com/myowlplanner/">Instagram</a> e <a href="https://www.linkedin.com/company/myowlplanner/">LinkedIn</a>.</li>
+  <li>Mais respostas rápidas nas <a href="./#faq">Dúvidas</a>.</li>
+</ul>
+<div class="g-end reveal">
+  <h2>Pronto para testar?</h2>
+  <p class="muted" style="margin:0">Grátis · Windows 10 e 11 · versão <span class="js-ver">1.0.0</span></p>
+  <div class="ctas"><a class="btn btn-primary js-download" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest">Baixar para Windows</a><a class="btn btn-ghost" href="#install">Voltar para a instalação</a></div>
+</div>
+</div>
+</section>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Gabriel Castro</span>
+      <div class="social">
+        <a href="https://www.instagram.com/myowlplanner/" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.2A4.8 4.8 0 1 0 12 16.8 4.8 4.8 0 0 0 12 7.2Zm0 7.9A3.1 3.1 0 1 1 12 8.9a3.1 3.1 0 0 1 0 6.2Zm6.1-8.1a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.4 8c-.1-1.5-.4-2.9-1.5-4s-2.5-1.4-4-1.5C14.3 2.4 9.7 2.4 8.1 2.5c-1.5.1-2.9.4-4 1.5S2.6 6.5 2.5 8C2.4 9.7 2.4 14.3 2.5 16c.1 1.5.4 2.9 1.5 4s2.5 1.4 4 1.5c1.6.1 6.3.1 7.9 0 1.5-.1 2.9-.4 4-1.5s1.4-2.5 1.5-4c.1-1.6.1-6.2 0-7.9Zm-2.1 9.6c-.3.8-1 1.5-1.8 1.8-1.3.5-4.3.4-5.6.4s-4.4.1-5.6-.4c-.8-.3-1.5-1-1.8-1.8C4 16.3 4.1 13.3 4.1 12s-.1-4.4.4-5.6c.3-.8 1-1.5 1.8-1.8C7.6 4 10.7 4.1 12 4.1s4.4-.1 5.6.4c.8.3 1.5 1 1.8 1.8.5 1.3.4 4.3.4 5.6s.1 4.4-.4 5.6Z"/></svg></a>
+        <a href="https://www.linkedin.com/company/myowlplanner/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6C22 2.7 21.3 2 20.4 2ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3c.4-.8 1.4-1.6 2.8-1.6 3 0 3.6 2 3.6 4.6V19Z"/></svg></a>
+      </div>
+      <nav aria-label="Footer">
+        <a href="https://github.com/gabrielnecastro/my-owl-planner-lite">GitHub</a>
+        <a href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases" data-t="foot.releases">Releases</a>
+        <a href="guia.html" data-t="nav.guide">Guide</a>
+        <a href="./#faq" data-t="nav.faq">FAQ</a>
+        <a href="./#contact" data-t="nav.contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const REPO = 'gabrielnecastro/my-owl-planner-lite';
+    const PT = {
+      'nav.features': 'Funcionalidades', 'nav.dashboard': 'Dashboard', 'nav.guide': 'Guia', 'nav.faq': 'Dúvidas',
+      'nav.download': 'Baixar', 'nav.contact': 'Contato', 'foot.releases': 'Versões',
+      'g.eyebrow': 'Guia',
+      'g.title': 'Instale e aproveite <em>cada</em> funcionalidade',
+      'g.lead': 'Tudo em um só lugar: como instalar no Windows passo a passo (inclusive a tela azul de aviso) e para que serve cada botão, configuração e gráfico.',
+      'q.install': 'Instalar', 'q.install.d': 'Download, avisos e primeira abertura',
+      'q.tasks': 'Tarefas', 'q.tasks.d': 'Criar, dar play, pausar e finalizar',
+      'q.dash': 'Dashboard', 'q.dash.d': 'O que cada número quer dizer',
+      'q.settings': 'Configurações', 'q.settings.d': 'Cada opção, explicada',
+      'toc.title': 'Neste guia', 'toc.install': 'Instalação', 'toc.first': 'Primeiros passos', 'toc.updates': 'Atualizações',
+      'toc.uninstall': 'Desinstalar', 'toc.overview': 'Como o app é dividido', 'toc.tasks': 'Criando tarefas',
+      'toc.list': 'A lista de tarefas', 'toc.play': 'Play e pausa', 'toc.finish': 'Finalizando uma tarefa',
+      'toc.edit': 'Editar, excluir, categorias', 'toc.bar': 'A barra de progresso', 'toc.taskbar': 'Barra de tarefas e bandeja',
+      'toc.notif': 'Avisos', 'toc.dash': 'Dashboard', 'toc.settings': 'Configurações', 'toc.data': 'Seus dados e backups',
+      'toc.demo': 'Modo demonstração', 'toc.help': 'Ajuda e contato',
+    };
+    const META = {
+      en: { title: document.title, desc: document.querySelector('meta[name=description]').content },
+      pt: { title: 'Guia: como instalar e usar o My Owl Planner',
+            desc: 'Instalação passo a passo no Windows (incluindo o aviso do SmartScreen) e a explicação completa de cada funcionalidade do My Owl Planner: tarefas, pausas, barra de progresso, avisos, dashboard e configurações.' },
+    };
+    const EN = {};
+    document.querySelectorAll('[data-t]').forEach((el) => { EN[el.dataset.t] = el.textContent; });
+    document.querySelectorAll('[data-t-html]').forEach((el) => { EN[el.dataset.tHtml] = el.innerHTML; });
+
+    let lang = 'en';
+    const theme = () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    const shotSrc = (name) => `img/${name}-${lang}-${theme()}.webp`;
+    function refreshShots() { document.querySelectorAll('.js-shot').forEach((img) => { img.src = shotSrc(img.dataset.shotName); }); }
+    function themeLabel() {
+      const dark = theme() === 'dark';
+      const label = lang === 'pt' ? (dark ? 'Tema claro' : 'Tema escuro') : (dark ? 'Light mode' : 'Dark mode');
+      const btn = document.getElementById('themeBtn');
+      btn.setAttribute('aria-label', label); btn.title = label;
+      document.querySelector('meta[name=theme-color]').content = dark ? '#172b44' : '#f7f1e3';
+    }
+    function setTheme(next) {
+      document.documentElement.dataset.theme = next === 'dark' ? 'dark' : 'light';
+      try { localStorage.setItem('theme', theme()); } catch (e) { /* ok */ }
+      themeLabel(); refreshShots();
+    }
+    document.getElementById('themeBtn').addEventListener('click', () => setTheme(theme() === 'dark' ? 'light' : 'dark'));
+    function setLang(next) {
+      lang = next === 'pt' ? 'pt' : 'en';
+      const dict = lang === 'pt' ? PT : EN;
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+      document.querySelectorAll('[data-t]').forEach((el) => { const v = dict[el.dataset.t] ?? EN[el.dataset.t]; if (v != null) el.textContent = v; });
+      document.querySelectorAll('[data-t-html]').forEach((el) => { const v = dict[el.dataset.tHtml] ?? EN[el.dataset.tHtml]; if (v != null) el.innerHTML = v; });
+      document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+      document.title = META[lang].title;
+      document.querySelector('meta[name=description]').content = META[lang].desc;
+      try { localStorage.setItem('lang', lang); } catch { /* ok */ }
+      themeLabel(); refreshShots();
+      document.querySelectorAll('[data-id]').forEach((el) => {
+        if (el.closest('[data-lang-show]').dataset.langShow === lang) el.id = el.dataset.id; else el.removeAttribute('id');
+      });
+    }
+    document.querySelectorAll('[data-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.lang)));
+    const fromUrl = new URLSearchParams(location.search).get('lang');
+    let saved = null;
+    try { saved = localStorage.getItem('lang'); } catch { /* ok */ }
+    setLang(fromUrl || saved || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en'));
+
+    // download direto do instalador da última versão
+    fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((rel) => {
+        if (!rel) return;
+        const setup = (rel.assets || []).find((a) => /Setup.*x64\.exe$/i.test(a.name));
+        const port = (rel.assets || []).find((a) => /portable\.exe$/i.test(a.name));
+        if (setup) document.querySelectorAll('.js-download').forEach((a) => { a.href = setup.browser_download_url; });
+        if (port) document.querySelectorAll('.js-portable').forEach((a) => { a.href = port.browser_download_url; });
+        const v = String(rel.tag_name || '').replace(/^v/, '');
+        if (v) document.querySelectorAll('.js-ver').forEach((el) => { el.textContent = v; });
+      })
+      .catch(() => { /* sem internet: os links continuam indo para a página de versões */ });
+
+    // topo com sombra ao descer
+    const header = document.querySelector('header');
+    const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+    // animações ao rolar
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reduce) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      els.forEach((el) => io.observe(el));
+    } else els.forEach((el) => el.classList.add('in'));
+
+    // índice: destaca a seção que está na tela
+    const links = [...document.querySelectorAll('.toc a')];
+    function markToc() {
+      const targets = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+      const y = window.scrollY + 120;
+      let cur = targets[0];
+      for (const t of targets) if (t.getBoundingClientRect().top + window.scrollY <= y) cur = t;
+      links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id));
+    }
+    window.addEventListener('scroll', markToc, { passive: true }); markToc();
+    if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) setTimeout(() => el.scrollIntoView(), 60); }
+  })();
+  </script>
+</body>
+</html>

@@ -1,13 +1,24 @@
 # myowlplanner.com
 
-Site de divulgação do [My Owl Planner Lite](https://github.com/gabrielnecastro/my-owl-planner-lite).
-Página estática (HTML, CSS e JS num arquivo só), em inglês e português, sem dependências nem rastreamento.
+Site de divulgação do [My Owl Planner Lite](https://github.com/gabrielnecastro/my-owl-planner-lite), no ar em https://myowlplanner.com.
+Páginas estáticas (HTML, CSS e JS no mesmo arquivo), em inglês e português, tema claro e escuro, sem dependências nem rastreamento.
 
-- `index.html`: a página
-- `img/`: prints do app, ícones e a imagem de compartilhamento (`og.png`, 1200×630)
-- `CNAME`: domínio usado pelo GitHub Pages
+## Arquivos
+- `index.html`: a página principal
+- `guia.html`: o guia (instalação passo a passo e cada funcionalidade do app)
+- `img/`: prints do app (por idioma e tema), ícones e a imagem de compartilhamento (`og.png`, 1200×630)
+- `robots.txt`, `sitemap.xml`: para os buscadores
+- `CNAME`: sobra de quando o plano era usar o GitHub Pages (não é usado pela hospedagem)
 
 O botão de download consulta a API do GitHub e aponta direto para o instalador da última release.
 Sem release (ou sem internet), ele leva para a página de versões.
 
-Para ver localmente, abra o `index.html` no navegador. Use `?lang=pt` ou `?lang=en` para forçar o idioma.
+O app abre `guia.html#whats-new` no aviso de novidades depois de uma atualização, então essa seção precisa existir no guia.
+
+## Ver localmente
+Abra o `index.html` ou o `guia.html` no navegador. `?lang=pt` / `?lang=en` e `?theme=light` / `?theme=dark` forçam idioma e tema.
+
+## Publicar
+O site fica numa hospedagem própria e é enviado por SFTP (Cyberduck). Este repositório guarda o histórico.
+1. Fazer as mudanças e o commit.
+2. Enviar para a hospedagem só os arquivos que mudaram no commit.

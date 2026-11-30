@@ -99,6 +99,26 @@
     .nav .btn { padding: 8px 14px; font-size: 14px; }
     @media (max-width: 860px) { .nav-links { display: none; } .lang { margin-left: auto; } }
     @media (max-width: 480px) { .nav .btn { display: none; } }
+    @media (max-width: 480px) { .nav { gap: 10px; } .brand { white-space: nowrap; font-size: 16px; } }
+    @media (max-width: 380px) { .brand-name { display: none; } } /* telas bem estreitas: só a coruja, para não encostar nos botões */
+    /* celular: tabelas e nomes de botões quebram linha em vez de passar da tela */
+    @media (max-width: 600px) { .doc .ui { white-space: normal; } .doc .tbl { font-size: 14.5px; } .doc .tbl th, .doc .tbl td { padding: 9px 8px; } .doc .tbl td:first-child { white-space: normal; width: 40%; } }
+    /* menu do celular: as seções (e o Guia) ficam num botão ☰ */
+    .menu-btn {
+      display: none; width: 34px; height: 30px; place-items: center; border-radius: 9px; cursor: pointer;
+      background: none; border: 1px solid var(--line); color: var(--text); padding: 0;
+    }
+    .menu-btn svg { width: 18px; height: 18px; }
+    @media (max-width: 860px) {
+      .menu-btn { display: grid; }
+      header.menu-open .nav-links {
+        display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+        padding: 4px 22px 12px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0, 0, 0, .22);
+      }
+      header.menu-open .nav-links a { padding: 14px 2px; font-size: 17px; color: var(--text); border-bottom: 1px solid var(--line); }
+      header.menu-open .nav-links a:last-child { border-bottom: 0; }
+      header.menu-open .nav-links a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+    }
 
     /* ---------- hero ---------- */
     .hero { padding: 72px 0 88px; overflow: hidden; }
@@ -500,8 +520,8 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="./"><img src="img/icon-256.png" alt="" width="32" height="32" /> My Owl Planner</a>
-      <nav class="nav-links" aria-label="Main">
+      <a class="brand" href="./"><img src="img/icon-256.png" alt="" width="32" height="32" /> <span class="brand-name">My Owl Planner</span></a>
+      <nav class="nav-links" id="mainNav" aria-label="Main">
         <a href="./#features" data-t="nav.features">Features</a>
         <a href="./#dashboard" data-t="nav.dashboard">Dashboard</a>
         <a href="guia.html" aria-current="page" data-t="nav.guide">Guide</a>
@@ -516,6 +536,9 @@
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>
       </button>
       <a class="btn btn-primary js-download" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest" data-t="nav.download">Download</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
@@ -538,6 +561,7 @@
       <aside class="toc" aria-label="Contents">
         <p data-t="toc.title">Contents</p>
         <ol>
+          <li><a href="#whats-new" data-t="toc.new">What's new in 1.1.0</a></li>
           <li><a href="#install" data-t="toc.install">Installation</a></li>
           <li class="sub"><a href="#smartscreen">SmartScreen</a></li>
           <li class="sub"><a href="#first-steps" data-t="toc.first">First steps</a></li>
@@ -545,6 +569,7 @@
           <li class="sub"><a href="#uninstall" data-t="toc.uninstall">Uninstall</a></li>
           <li><a href="#overview" data-t="toc.overview">How the app is laid out</a></li>
           <li><a href="#tasks" data-t="toc.tasks">Creating tasks</a></li>
+          <li class="sub"><a href="#already-done" data-t="toc.already">Already done</a></li>
           <li><a href="#list" data-t="toc.list">The task list</a></li>
           <li><a href="#play" data-t="toc.play">Play and pause</a></li>
           <li><a href="#finish" data-t="toc.finish">Finishing a task</a></li>
@@ -552,6 +577,7 @@
           <li><a href="#bar" data-t="toc.bar">The progress bar</a></li>
           <li><a href="#taskbar" data-t="toc.taskbar">Taskbar and tray</a></li>
           <li><a href="#notifications" data-t="toc.notif">Notifications</a></li>
+          <li class="sub"><a href="#inactivity" data-t="toc.inactivity">Inactivity</a></li>
           <li><a href="#dashboard" data-t="toc.dash">Dashboard</a></li>
           <li><a href="#settings" data-t="toc.settings">Settings</a></li>
           <li><a href="#data" data-t="toc.data">Your data and backups</a></li>
@@ -561,6 +587,30 @@
       </aside>
 
       <article class="doc">
+<section class="g-sec" id="whats-new">
+<div data-lang-show="en">
+<h2><span class="n">🆕</span> What's new in 1.1.0</h2>
+<p class="intro">Version 1.1.0 helps with the most common problem of any timer: <strong>forgetting to start it or to stop it</strong>. If you already use the app, it updates itself (or use <span class="ui">Settings → About → Check for updates</span>), and the owl shows you this list the first time it opens.</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>✔ <a href="#already-done">Already done</a></td><td>Forgot to log a task? Enter the day, start and end and it's in your history, with the finish review right after.</td></tr>
+  <tr><td>🦉 <a href="#no-task">No active task</a></td><td>The owl reminds you every 10, 20 or 30 minutes when nothing is running. Click the notice to start a task.</td></tr>
+  <tr><td>💤 <a href="#inactivity">Inactivity pause</a></td><td>Away from the computer for longer than the limit (30 min by default)? The task is paused from the moment you stopped, and you decide what that time was when you're back.</td></tr>
+  <tr><td>⚙️ <a href="#settings">New settings</a></td><td>In <span class="ui">Settings → Notifications</span>: the notice interval, the inactivity limit and what to do with shorter absences.</td></tr>
+</table></div>
+<p>All of this uses only the time without mouse and keyboard, a locked screen and sleep. <strong>Nothing looks at your apps, windows or sites.</strong></p>
+</div>
+<div data-lang-show="pt">
+<h2><span class="n">🆕</span> Novidades da 1.1.0</h2>
+<p class="intro">A versão 1.1.0 ajuda no problema mais comum de qualquer cronômetro: <strong>esquecer de dar o play ou de parar</strong>. Se você já usa o app, ele se atualiza sozinho (ou use <span class="ui">Configurações → Sobre → Verificar atualizações</span>), e a coruja mostra esta lista na primeira vez que abrir.</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>✔ <a href="#already-done">Já fiz</a></td><td>Esqueceu de registrar uma tarefa? Informe o dia, o início e o fim, e ela entra no seu histórico, com o balanço de finalizar logo em seguida.</td></tr>
+  <tr><td>🦉 <a href="#no-task">Nenhuma tarefa ativa</a></td><td>A coruja lembra a cada 10, 20 ou 30 minutos quando nada está rodando. Clique no aviso para começar uma tarefa.</td></tr>
+  <tr><td>💤 <a href="#inactivity">Pausa por inatividade</a></td><td>Longe do computador por mais tempo que o limite (30 min por padrão)? A tarefa é pausada desde o momento em que você parou, e ao voltar você decide o que foi esse tempo.</td></tr>
+  <tr><td>⚙️ <a href="#settings">Configurações novas</a></td><td>Em <span class="ui">Configurações → Notificações</span>: o intervalo do aviso, o limite de inatividade e o que fazer com ausências menores.</td></tr>
+</table></div>
+<p>Tudo isso usa só o tempo sem mouse e teclado, a tela bloqueada e a suspensão. <strong>Nada olha seus apps, janelas ou sites.</strong></p>
+</div>
+</section>
 <section class="g-sec" id="install">
 <div data-lang-show="en">
 <h2><span class="n">1</span> Installation</h2>
@@ -628,6 +678,7 @@
   <li><strong>Portable:</strong> it downloads the new <code>.exe</code> and swaps it for the current one.</li>
 </ul>
 <p>By default it also checks when the app opens and lets you know through the owl (you can turn this off). Your tasks are never touched by an update.</p>
+<p>After an update, the owl tells you <strong>what's new</strong> the first time the app opens. Click it to see the list, with a button to the <a href="#whats-new">What's new</a> section of this guide.</p>
 
 <h3 data-id="uninstall">Uninstall</h3>
 <p>Open <span class="ui">Settings → Apps → Installed apps</span> in Windows, find <strong>My Owl Planner Lite</strong> and choose <span class="ui">Uninstall</span>. Your tasks are <strong>not</strong> deleted: they stay in <code>%APPDATA%\my-owl-planner-lite</code>, so if you reinstall, you pick up where you left off. To erase everything, delete that folder as well.</p>
@@ -702,6 +753,7 @@
   <li><strong>Portátil:</strong> baixa o novo <code>.exe</code> e troca pelo atual.</li>
 </ul>
 <p>Por padrão, ele também procura ao abrir e avisa pela coruja (dá para desligar). Suas tarefas nunca são afetadas por uma atualização.</p>
+<p>Depois de uma atualização, a coruja avisa <strong>o que há de novo</strong> na primeira vez que o app abre. Clique para ver a lista, com um botão para a seção <a href="#whats-new">Novidades</a> deste guia.</p>
 
 <h3 data-id="uninstall">Desinstalar</h3>
 <p>No Windows, abra <span class="ui">Configurações → Aplicativos → Aplicativos instalados</span>, procure <strong>My Owl Planner Lite</strong> e escolha <span class="ui">Desinstalar</span>. Suas tarefas <strong>não</strong> são apagadas: elas ficam em <code>%APPDATA%\my-owl-planner-lite</code>, então, se você reinstalar, continua de onde parou. Para apagar tudo, exclua essa pasta também.</p>
@@ -789,7 +841,16 @@
   <tr><td>⏸ Keep in the list (start later)</td><td>Creates it without starting. You press play whenever you want.</td></tr>
   <tr><td>🗓 For a day (no time)…</td><td>Plans it for a date. It stays in the list with that day on it.</td></tr>
   <tr><td>📅 Schedule a time…</td><td>Sets a date and time. When the time comes, the owl reminds you to start (if <a href="#notifications">that notification</a> is on), and the dashboard measures how late you started.</td></tr>
+  <tr><td>✔ Already done (log it now)…</td><td>For something you already did and forgot to log. See <a href="#already-done">below</a>.</td></tr>
 </table></div>
+<h3 data-id="already-done">✔ Already done: logging a task after the fact</h3>
+<p>Did the whole task and only then remembered the app? Type the name, category and estimate as usual, choose <span class="ui">✔ Already done (log it now)…</span> in "When" and fill in:</p>
+<ul>
+  <li><strong>Day</strong> (today by default), <strong>started at</strong> and <strong>ended at</strong>. The suggestion is a period ending now, as long as the estimate.</li>
+  <li>Press <span class="ui">+</span>. The <a href="#finish">finish review</a> opens right away: done or not, what got in the way, mood.</li>
+</ul>
+<p>The app refuses an end before the start, a time in the future and a period that <strong>overlaps another task</strong>; the message says which one. The task counts on the day it was done (focus, accuracy, mood) and stays out of "To get started", since it was never scheduled.</p>
+
 <div class="tip"><b class="t">Tip</b><p>Don't worry about getting the estimate right. The point is to compare it with what really happens. After a few weeks, the dashboard shows whether you tend to under- or overestimate each kind of task.</p></div>
 
 </div>
@@ -818,7 +879,16 @@
   <tr><td>⏸ Deixar na lista (dou play depois)</td><td>Cria sem começar. Você dá o play quando quiser.</td></tr>
   <tr><td>🗓 Para um dia (sem horário)…</td><td>Planeja para uma data. Fica na lista com o dia marcado.</td></tr>
   <tr><td>📅 Agendar horário…</td><td>Define data e hora. Na hora marcada, a coruja lembra de começar (se <a href="#notifications">esse aviso</a> estiver ligado), e o dashboard mede quanto você atrasou para começar.</td></tr>
+  <tr><td>✔ Já fiz (registrar depois)…</td><td>Para o que você já fez e esqueceu de registrar. Veja <a href="#already-done">abaixo</a>.</td></tr>
 </table></div>
+<h3 data-id="already-done">✔ Já fiz: registrar uma tarefa depois</h3>
+<p>Fez a tarefa inteira e só depois lembrou do app? Escreva o nome, a categoria e o tempo estimado como sempre, escolha <span class="ui">✔ Já fiz (registrar depois)…</span> no "Quando" e preencha:</p>
+<ul>
+  <li><strong>Dia</strong> (hoje por padrão), <strong>começou às</strong> e <strong>terminou às</strong>. A sugestão é um período terminando agora, do tamanho do tempo estimado.</li>
+  <li>Aperte <span class="ui">+</span>. O <a href="#finish">balanço de finalizar</a> abre na hora: concluída ou não, o que atrapalhou, humor.</li>
+</ul>
+<p>O app recusa fim antes do início, horário no futuro e período que <strong>bate com outra tarefa</strong>; a mensagem diz qual. A tarefa conta no dia em que foi feita (foco, precisão, humor) e fica fora do "Para começar", já que não foi agendada.</p>
+
 <div class="tip"><b class="t">Dica</b><p>Não se preocupe em acertar a estimativa. A graça é comparar com o que acontece de verdade. Depois de algumas semanas, o dashboard mostra se você costuma subestimar ou superestimar cada tipo de tarefa.</p></div>
 
 </div>
@@ -889,6 +959,7 @@
       <tr><td>⚡ Interruption</td><td>Something unexpected: a call, a meeting, a colleague.</td></tr>
       <tr><td>🌀 Procrastination</td><td>Honesty helps here; nobody else sees it.</td></tr>
       <tr><td>… Other</td><td>Anything else. Use the detail field to describe it.</td></tr>
+      <tr><td>💤 Inactivity</td><td>Not in the list: the app sets it by itself when you are away longer than the limit. See <a href="#inactivity">Inactivity</a>.</td></tr>
     </table></div>
     <p><strong>Detail (optional):</strong> a short note that shows up later in the history.</p>
     <p><strong>And then?</strong></p>
@@ -925,6 +996,7 @@
       <tr><td>⚡ Imprevisto</td><td>Algo inesperado: uma ligação, uma reunião, um colega.</td></tr>
       <tr><td>🌀 Procrastinação</td><td>Aqui vale ser sincero; ninguém mais vê.</td></tr>
       <tr><td>… Outro</td><td>Qualquer outra coisa. Use o detalhe para descrever.</td></tr>
+      <tr><td>💤 Inatividade</td><td>Não aparece na lista: o app marca sozinho quando você fica fora por mais tempo que o limite. Veja <a href="#inactivity">Inatividade</a>.</td></tr>
     </table></div>
     <p><strong>Detalhe (opcional):</strong> uma anotação curta que aparece depois no histórico.</p>
     <p><strong>E depois?</strong></p>
@@ -950,7 +1022,7 @@
     <ul>
       <li>The top shows the <strong>estimate vs. time worked</strong> (for example <em>"Estimated 1h30 · worked 40min (−50min)"</em>).</li>
       <li><strong>✓ Done</strong> or <strong>✗ Not done</strong>: be honest. A task you dropped also counts, and the completion rate reflects it.</li>
-      <li><strong>What got in the way? (optional):</strong> tick the reasons and how many minutes each took: other tasks in the same period, procrastination, interruption, other. <strong>The minutes come prefilled from your pauses</strong>; adjust them if needed.</li>
+      <li><strong>What got in the way? (optional):</strong> tick the reasons and how many minutes each took: other tasks in the same period, procrastination, interruption, inactivity (away from the computer), other. <strong>The minutes come prefilled from your pauses</strong>; adjust them if needed. If you were inactive during the task, a note reminds you and the time away is already under <em>Inactivity</em>.</li>
       <li><strong>How you were:</strong> mood <em>before</em> (already filled if you answered at the start) and <em>after</em>.</li>
       <li><strong>Note:</strong> anything worth remembering about this task.</li>
     </ul>
@@ -968,7 +1040,7 @@
     <ul>
       <li>No topo, o <strong>estimado × trabalhado</strong> (por exemplo <em>"Estimado 1h30 · trabalhado 40min (−50min)"</em>).</li>
       <li><strong>✓ Concluída</strong> ou <strong>✗ Não concluída</strong>: seja sincero. Tarefa abandonada também conta, e a taxa de conclusão mostra isso.</li>
-      <li><strong>O que atrapalhou? (opcional):</strong> marque os motivos e quantos minutos cada um tomou: outras tarefas no mesmo período, procrastinação, imprevisto, outro. <strong>Os minutos já vêm preenchidos a partir das suas pausas</strong>; ajuste se precisar.</li>
+      <li><strong>O que atrapalhou? (opcional):</strong> marque os motivos e quantos minutos cada um tomou: outras tarefas no mesmo período, procrastinação, imprevisto, inatividade (longe do computador), outro. <strong>Os minutos já vêm preenchidos a partir das suas pausas</strong>; ajuste se precisar. Se você ficou inativo durante a tarefa, um lembrete avisa e o tempo fora já vem em <em>Inatividade</em>.</li>
       <li><strong>Como você estava:</strong> humor <em>antes</em> (já marcado, se você respondeu ao começar) e <em>depois</em>.</li>
       <li><strong>Observação:</strong> o que valer a pena lembrar sobre essa tarefa.</li>
     </ul>
@@ -1100,7 +1172,27 @@
   <tr><td>⏰ Time's up</td><td>When the estimate runs out.</td></tr>
   <tr><td>📅 Time to start</td><td>At the scheduled time of a task.</td></tr>
   <tr><td>✅ Done</td><td>When you finish, with the time worked vs. the estimate.</td></tr>
+  <tr><td>🦉 No active task</td><td>Every 10, 20 or 30 minutes (default 30) while nothing is running. See <a href="#no-task">below</a>.</td></tr>
+  <tr><td>💤 Inactivity</td><td>When you come back after being away. See <a href="#inactivity">below</a>.</td></tr>
+  <tr><td>🆕 What's new</td><td>The first time the app opens after an update.</td></tr>
 </table></div>
+
+<h3 data-id="no-task">🦉 No active task</h3>
+<p>When nothing is running, the owl asks <em>"Started something?"</em> at the interval you chose. <strong>Click the notice</strong> and the panel opens on a new task with <span class="ui">▶ Start now</span> already selected: type the name and you're done. Started a while ago? Use <a href="#already-done">Already done</a> later, or just press play now.</p>
+<p>If you are away (past the inactivity limit), the notice <strong>doesn't show up while you're gone</strong>; it waits and appears when you're back. Change the interval or turn it off in <a href="#settings">Settings → Notifications</a>.</p>
+
+<h3 data-id="inactivity">💤 Inactivity: when you walk away</h3>
+<p>If a task is running and you go longer than the <strong>inactivity limit</strong> (15, 30, 45 or 60 min; default 30) without touching the mouse or keyboard, with the screen locked or the computer asleep, the app <strong>pauses the task from the moment you stopped</strong>. The time away doesn't count as worked.</p>
+<p>When you're back, the owl tells you how long you were away. Click it (or just open the panel) and choose:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>A break (keep paused)</td><td>The pause stays, with the reason 💤 Inactivity.</td></tr>
+  <tr><td>A break · ▶ Resume</td><td>The pause stays and the task starts counting again.</td></tr>
+  <tr><td>I was working</td><td>Undoes the pause: the time counts as worked (a meeting, reading away from the screen).</td></tr>
+</table></div>
+<p><strong>Shorter absences</strong> (5 minutes or more, below the limit): by default they count as worked. If you prefer, set <span class="ui">Ask when I'm back</span>; then "A break" splits the time out of the task.</p>
+<p>When you finish the task, the time away is already in the <em>Inactivity</em> field of the review, and you can edit it. In the dashboard it shows up as a time-lost reason.</p>
+<div class="tip"><b class="t">Privacy</b><p>Only the idle time is used (how long since the last mouse or key), plus screen lock and sleep. The app never looks at which apps, windows or sites you use.</p></div>
+
 <h4>Messages in notifications</h4>
 <p>Each notification can carry an extra line that changes with the moment (start, middle, final stretch, time's up, time to start, done). Choose the tone: <strong>All</strong>, <strong>Motivating</strong>, <strong>Funny</strong> or <strong>Off</strong>.</p>
 <h4>My messages</h4>
@@ -1122,7 +1214,27 @@
   <tr><td>⏰ Tempo esgotado</td><td>Quando o tempo estimado acaba.</td></tr>
   <tr><td>📅 Hora de começar</td><td>No horário agendado de uma tarefa.</td></tr>
   <tr><td>✅ Concluída</td><td>Ao finalizar, com o tempo trabalhado × estimado.</td></tr>
+  <tr><td>🦉 Nenhuma tarefa ativa</td><td>A cada 10, 20 ou 30 minutos (padrão 30) enquanto nada está rodando. Veja <a href="#no-task">abaixo</a>.</td></tr>
+  <tr><td>💤 Inatividade</td><td>Quando você volta depois de ficar fora. Veja <a href="#inactivity">abaixo</a>.</td></tr>
+  <tr><td>🆕 Novidades</td><td>Na primeira vez que o app abre depois de uma atualização.</td></tr>
 </table></div>
+
+<h3 data-id="no-task">🦉 Nenhuma tarefa ativa</h3>
+<p>Quando nada está rodando, a coruja pergunta <em>"Começou algo?"</em> no intervalo que você escolheu. <strong>Clique no aviso</strong> e o painel abre numa nova tarefa com <span class="ui">▶ Começar agora</span> já marcado: é só escrever o nome. Começou faz tempo? Use o <a href="#already-done">Já fiz</a> depois, ou simplesmente dê o play agora.</p>
+<p>Se você estiver fora (acima do limite de inatividade), o aviso <strong>não aparece enquanto você está longe</strong>; ele espera e aparece quando você voltar. Mude o intervalo ou desligue em <a href="#settings">Configurações → Notificações</a>.</p>
+
+<h3 data-id="inactivity">💤 Inatividade: quando você sai do computador</h3>
+<p>Se uma tarefa está rodando e você passa do <strong>limite de inatividade</strong> (15, 30, 45 ou 60 min; padrão 30) sem mexer no mouse e no teclado, com a tela bloqueada ou o computador suspenso, o app <strong>pausa a tarefa desde o momento em que você parou</strong>. O tempo fora não conta como trabalhado.</p>
+<p>Quando você volta, a coruja avisa quanto tempo você ficou fora. Clique nela (ou só abra o painel) e escolha:</p>
+<div class="tbl-wrap"><table class="tbl">
+  <tr><td>Era pausa (deixar pausada)</td><td>A pausa fica, com o motivo 💤 Inatividade.</td></tr>
+  <tr><td>Era pausa · ▶ Retomar</td><td>A pausa fica e a tarefa volta a contar.</td></tr>
+  <tr><td>Eu estava trabalhando</td><td>Desfaz a pausa: o tempo conta como trabalhado (uma reunião, uma leitura longe da tela).</td></tr>
+</table></div>
+<p><strong>Ausências menores</strong> (5 minutos ou mais, abaixo do limite): por padrão, contam como trabalhado. Se preferir, escolha <span class="ui">Perguntar ao voltar</span>; aí "Era pausa" tira esse tempo da tarefa.</p>
+<p>Ao finalizar a tarefa, o tempo fora já vem no campo <em>Inatividade</em> do balanço, e você pode editar. No dashboard, ele aparece entre os motivos de tempo perdido.</p>
+<div class="tip"><b class="t">Privacidade</b><p>Só o tempo ocioso é usado (há quanto tempo foi o último movimento do mouse ou tecla), além do bloqueio de tela e da suspensão. O app nunca olha quais apps, janelas ou sites você usa.</p></div>
+
 <h4>Mensagens nos avisos</h4>
 <p>Cada aviso pode trazer uma frase a mais, que muda com o momento (começo, meio, reta final, tempo esgotado, hora de começar, conclusão). Escolha o tom: <strong>Todas</strong>, <strong>Motivadoras</strong>, <strong>Bem-humoradas</strong> ou <strong>Desligado</strong>.</p>
 <h4>Minhas mensagens</h4>
@@ -1256,6 +1368,9 @@
     <h3>Notifications</h3>
     <ul>
       <li><strong>Reminder during the task:</strong> interval or off.</li>
+      <li><strong>Notify when no task is running:</strong> off, 10, 20 or 30 min. See <a href="#no-task">No active task</a>.</li>
+      <li><strong>Inactivity limit:</strong> 15, 30, 45 or 60 min. See <a href="#inactivity">Inactivity</a>.</li>
+      <li><strong>Inactivity shorter than the limit:</strong> count as worked or ask when I'm back.</li>
       <li><strong>Notify when the estimate runs out.</strong></li>
       <li><strong>Notify at the scheduled start time.</strong></li>
       <li><strong>Owl hoot:</strong> off means notifications arrive silently.</li>
@@ -1311,6 +1426,9 @@
     <h3>Notificações</h3>
     <ul>
       <li><strong>Lembrete durante a tarefa:</strong> intervalo ou desligado.</li>
+      <li><strong>Avisar quando não há tarefa ativa:</strong> desligado, 10, 20 ou 30 min. Veja <a href="#no-task">Nenhuma tarefa ativa</a>.</li>
+      <li><strong>Limite de inatividade:</strong> 15, 30, 45 ou 60 min. Veja <a href="#inactivity">Inatividade</a>.</li>
+      <li><strong>Inatividade menor que o limite:</strong> contar como trabalhado ou perguntar ao voltar.</li>
       <li><strong>Avisar quando o tempo estimado acabar.</strong></li>
       <li><strong>Avisar na hora agendada para começar.</strong></li>
       <li><strong>Pio de coruja nos avisos:</strong> desligado, os avisos chegam em silêncio.</li>
@@ -1440,7 +1558,8 @@
       'toc.list': 'A lista de tarefas', 'toc.play': 'Play e pausa', 'toc.finish': 'Finalizando uma tarefa',
       'toc.edit': 'Editar, excluir, categorias', 'toc.bar': 'A barra de progresso', 'toc.taskbar': 'Barra de tarefas e bandeja',
       'toc.notif': 'Avisos', 'toc.dash': 'Dashboard', 'toc.settings': 'Configurações', 'toc.data': 'Seus dados e backups',
-      'toc.demo': 'Modo demonstração', 'toc.help': 'Ajuda e contato',
+      'toc.demo': 'Modo demonstração', 'toc.help': 'Ajuda e contato', 'toc.new': 'Novidades da 1.1.0',
+      'toc.already': 'Já fiz', 'toc.inactivity': 'Inatividade',
     };
     const META = {
       en: { title: document.title, desc: document.querySelector('meta[name=description]').content },
@@ -1505,6 +1624,13 @@
 
     // topo com sombra ao descer
     const header = document.querySelector('header');
+    // menu do celular (☰): abre e fecha; fecha ao escolher um link, ao tocar fora ou com Esc
+    const menuBtn = document.getElementById('menuBtn');
+    const setMenu = (open) => { header.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!header.classList.contains('menu-open')); });
+    document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', (e) => { if (!header.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 

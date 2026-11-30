@@ -116,6 +116,24 @@
     .nav .btn { padding: 8px 14px; font-size: 14px; }
     @media (max-width: 860px) { .nav-links { display: none; } .lang { margin-left: auto; } }
     @media (max-width: 480px) { .nav .btn { display: none; } }
+    @media (max-width: 480px) { .nav { gap: 10px; } .brand { white-space: nowrap; font-size: 16px; } }
+    @media (max-width: 380px) { .brand-name { display: none; } } /* telas bem estreitas: só a coruja, para não encostar nos botões */
+    /* menu do celular: as seções (e o Guia) ficam num botão ☰ */
+    .menu-btn {
+      display: none; width: 34px; height: 30px; place-items: center; border-radius: 9px; cursor: pointer;
+      background: none; border: 1px solid var(--line); color: var(--text); padding: 0;
+    }
+    .menu-btn svg { width: 18px; height: 18px; }
+    @media (max-width: 860px) {
+      .menu-btn { display: grid; }
+      header.menu-open .nav-links {
+        display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+        padding: 4px 22px 12px; background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 14px 30px rgba(0, 0, 0, .22);
+      }
+      header.menu-open .nav-links a { padding: 14px 2px; font-size: 17px; color: var(--text); border-bottom: 1px solid var(--line); }
+      header.menu-open .nav-links a:last-child { border-bottom: 0; }
+      header.menu-open .nav-links a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+    }
 
     /* ---------- hero ---------- */
     .hero { padding: 72px 0 88px; overflow: hidden; }
@@ -406,8 +424,8 @@
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top"><img src="img/icon-256.png" alt="" width="32" height="32" /> My Owl Planner</a>
-      <nav class="nav-links" aria-label="Main">
+      <a class="brand" href="#top"><img src="img/icon-256.png" alt="" width="32" height="32" /> <span class="brand-name">My Owl Planner</span></a>
+      <nav class="nav-links" id="mainNav" aria-label="Main">
         <a href="#features" data-t="nav.features">Features</a>
         <a href="#dashboard" data-t="nav.dashboard">Dashboard</a>
         <a href="#privacy" data-t="nav.privacy">Privacy</a>
@@ -423,6 +441,9 @@
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg>
       </button>
       <a class="btn btn-primary js-download" href="https://github.com/gabrielnecastro/my-owl-planner-lite/releases/latest" data-t="nav.download">Download</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mainNav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
     </div>
   </header>
 
@@ -848,6 +869,13 @@
 
     // topo com sombra ao descer
     const header = document.querySelector('header');
+    // menu do celular (☰): abre e fecha; fecha ao escolher um link, ao tocar fora ou com Esc
+    const menuBtn = document.getElementById('menuBtn');
+    const setMenu = (open) => { header.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', String(open)); };
+    menuBtn.addEventListener('click', (e) => { e.stopPropagation(); setMenu(!header.classList.contains('menu-open')); });
+    document.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', (e) => { if (!header.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();

@@ -1,4 +1,4 @@
-# Publica o site na hospedagem (myowlplanner.com) a cada Push na main.
+# Publica o site na hospedagem (myowlplanner.com) por FTPS a cada Push na main.
 # Também dá para rodar na mão: aba Actions → "Publicar o site" → Run workflow.
 #
 # Segredos (Settings → Secrets and variables → Actions → New repository secret):
@@ -27,13 +27,14 @@ jobs:
       - name: Pegar o código
         uses: actions/checkout@v4
 
-      - name: Enviar por FTP
+      - name: Enviar por FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
+          protocol: ftps        # FTP com TLS (Explicit AUTH TLS): senha e arquivos vão criptografados
+          security: strict      # confere o certificado do servidor (o Cyberduck não reclamou dele)
           port: 21
           server-dir: /apresentacao/
           exclude: |

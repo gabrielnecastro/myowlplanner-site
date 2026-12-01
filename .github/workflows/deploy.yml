@@ -1,0 +1,44 @@
+# Publica o site na hospedagem (myowlplanner.com) a cada Push na main.
+# Também dá para rodar na mão: aba Actions → "Publicar o site" → Run workflow.
+#
+# Segredos (Settings → Secrets and variables → Actions → New repository secret):
+#   FTP_SERVER    ex.: ftp.myowlplanner.com
+#   FTP_USERNAME  o mesmo usuário do Cyberduck
+#   FTP_PASSWORD  a mesma senha do Cyberduck
+#
+# Na primeira vez ele envia tudo e cria no servidor o arquivo .ftp-deploy-sync-state.json.
+# Das próximas, compara com esse arquivo e envia só o que mudou (e apaga do servidor o que foi apagado aqui).
+name: Publicar o site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Enviar para a hospedagem
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pegar o código
+        uses: actions/checkout@v4
+
+      - name: Enviar por FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          server-dir: /apresentacao/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            site-antigo/**
+            README.md

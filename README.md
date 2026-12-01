@@ -19,6 +19,9 @@ O app abre `guia.html#whats-new` no aviso de novidades depois de uma atualizaç�
 Abra o `index.html` ou o `guia.html` no navegador. `?lang=pt` / `?lang=en` e `?theme=light` / `?theme=dark` forçam idioma e tema.
 
 ## Publicar
-O site fica numa hospedagem própria e é enviado por SFTP (Cyberduck). Este repositório guarda o histórico.
-1. Fazer as mudanças e o commit.
-2. Enviar para a hospedagem só os arquivos que mudaram no commit.
+O site fica numa hospedagem própria. A publicação é automática: a cada Push na `main`, o GitHub Actions
+(`.github/workflows/deploy.yml`) envia por FTP para a pasta `/apresentacao/` só os arquivos que mudaram.
+Também dá para rodar na mão em **Actions → Publicar o site → Run workflow**.
+
+O servidor, o usuário e a senha ficam nos segredos do repositório (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`).
+Não vão para o servidor: `README.md`, `.github/`, `.gitignore`, `.gitattributes` e `site-antigo/`.
